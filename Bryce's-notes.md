@@ -1,6 +1,8 @@
  Issues
  ------
 
+**# NOTE: These are now itemized in the [Issues](https://github.com/STEllAR-GROUP/octotiger/issues)!**
+
 * [x] MPI_WTime() should be replaced with std::chrono and the MPI dependency should be removed.
 
 * [ ] main() sets up the problem (either generating it from initial conditions by calling initialize() or by loading it from a checkpoint file) and then call node_server::start_run(). node_server::start_run() takes a bool that specifies whether SCF should be run. SCF should only be run if the problem was generated from initial conditions, so it seems like SCF should probably be in initialize(), or be called by main().
