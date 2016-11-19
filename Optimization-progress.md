@@ -1,6 +1,7 @@
 This is document the progress made while working on the code. For now it shows results for local only operation. All results below are gathered using this command line:
 ```
--Disableoutput -Problem=moving_star -Max_level=6 -Stopstep=1 -Xscale=32 -Odt=0.5 -Stoptime=0.1 --hpx:threads=6
+-Disableoutput -Problem=moving_star -Max_level=6 -Stopstep=1 -Xscale=32 \
+    -Odt=0.5 -Stoptime=0.1 --hpx:threads=6
 ```
 The results are gathered on a 2 socket Nehalem system, 6 cores each socket. Note that this means all vector operations are limited to using SSE/SSE2 only.
 
@@ -8,7 +9,7 @@ Here is the base line data, [commit 850bf4](https://github.com/STEllAR-GROUP/oct
 
 [![link](data/20161116-850bf4ec4d5f54662bf70d97164d7233091b99b7.png)](https://github.com/STEllAR-GROUP/octotiger/wiki/data/20161116-850bf4ec4d5f54662bf70d97164d7233091b99b7.png)
 
-This clearly shows that the overall runtime is determined by 6 functions:
+This clearly shows that the overall runtime is determined by 5 functions:
 ```
 Function	Module	CPU Time
 taylor<5,class Vc_1::SimdArray<double,8,class Vc_1::Vector<double,struct Vc_1::VectorAbi::Sse>,2> >::set_basis
