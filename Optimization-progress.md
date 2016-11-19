@@ -31,4 +31,13 @@ The next step focused on reducing the impact of calling `pow` (which is now unde
 
 All of the above changes have improved the overall runtime by almost 20%. 
 
+The next steps should focus on looking into further optimizing the three hotspot functions:
+```
+Top Hotspots
+Function	Module	CPU Time
+taylor<5,class Vc_1::SimdArray<double,8,class Vc_1::Vector<double,struct Vc_1::VectorAbi::Sse>,2> >::set_basis 174.351s
+grid::compute_boundary_interactions_multipole_multipole 138.763s
+grid::compute_interactions 105.589s
+```
+
 
