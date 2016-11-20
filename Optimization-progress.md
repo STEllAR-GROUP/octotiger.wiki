@@ -29,7 +29,11 @@ The next step focused on reducing the impact of calling `pow` (which is now unde
 
 [![link](data/20161118-432888e1c5c97842b6a2e87786de877b1dff62e6.png)](https://github.com/STEllAR-GROUP/octotiger/wiki/data/20161118-432888e1c5c97842b6a2e87786de877b1dff62e6.png)
 
-All of the above changes have improved the overall runtime by almost 20%. 
+Now we do the same for `std::copysign`. The result can be seen [here (commit f846e7)](https://github.com/STEllAR-GROUP/octotiger/tree/f846e7497abfd560c7ed8600596ea24090aeb972): 
+
+[![link](data/20161118-f846e7497abfd560c7ed8600596ea24090aeb972.png)](https://github.com/STEllAR-GROUP/octotiger/wiki/data/20161118-f846e7497abfd560c7ed8600596ea24090aeb972.png)
+
+All of the above changes have improved the overall runtime by almost 30%. 
 
 The next steps should focus on looking into further optimizing the three hotspot functions:
 ```
