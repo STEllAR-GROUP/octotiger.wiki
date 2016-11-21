@@ -1,7 +1,8 @@
 A list of available documents:
 
+* [[Build Instructions]]
 * [[Optimization progress]]
-* [[Taylor Indicies]]
+* [[Taylor Indicies]], [[taylor--::set_basis Refactoring]]
 * [[Bryce's notes]]
 
 
