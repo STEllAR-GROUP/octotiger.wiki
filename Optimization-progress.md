@@ -43,4 +43,44 @@ grid::compute_boundary_interactions_multipole_multipole 138.763s
 grid::compute_interactions 105.589s
 ```
 
+# APEX measurement of Octotiger on KNL node at Oregon
 
+The following figures are a picture of Octotiger running on the KNL system (1 node) at UO.
+HPX was configured with:
+```
+    cmake \
+    -DCMAKE_CXX_COMPILER="icpc" \
+    -DCMAKE_C_COMPILER="icc" \
+    -DCMAKE_Fortran_COMPILER="ifort" \
+    -DCMAKE_LINKER="xild" \
+    -DCMAKE_CXX_FLAGS="-xMIC-AVX512 -march=native -fast" \
+    -DCMAKE_C_FLAGS="-xMIC-AVX512 -march=native -fast" \
+    -DCMAKE_Fortran_FLAGS="-xMIC-AVX512 -march=native -fast" \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DHPX_WITH_MAX_CPU_COUNT=272 \
+    -DBOOST_ROOT=/usr/local/packages/boost/1.61.0-knl \
+    -DCMAKE_INSTALL_PREFIX=${startdir}/install-knl \
+    -DHPX_WITH_APEX=TRUE \
+    -DAPEX_WITH_ACTIVEHARMONY=TRUE \
+    -DACTIVEHARMONY_ROOT=${HOME}/install/activeharmony/4.6.0-knl \
+    -DAPEX_WITH_OTF2=TRUE \
+    -DOTF2_ROOT=${HOME}/install/otf2/2.0-knl \
+    -DHPX_WITH_MALLOC=jemalloc \
+    -DJEMALLOC_ROOT=${HOME}/install/jemalloc-3.5.1 \
+    -DHWLOC_ROOT=${HOME}/install/hwloc-1.8 \
+    -DHPX_WITH_TOOLS=ON \
+    ${HOME}/src/hpx-lsu
+```
+Octotiger was configured with:
+```
+    cmake -DCMAKE_PREFIX_PATH=$HOME/src/tmp/build-knl \
+        -DCMAKE_CXX_COMPILER="icpc" \
+        -DCMAKE_C_COMPILER="icc" \
+        -DCMAKE_AR="xiar" \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_C_FLAGS="-xMIC-AVX512 -march=native -fast" \
+        -DCMAKE_Fortran_FLAGS="-xMIC-AVX512 -march=native -fast" \
+        -DCMAKE_CXX_FLAGS="-xMIC-AVX512 -march=native -fast" \
+        -DOCTOTIGER_WITH_SILO=OFF \
+        $HOME/src/octotiger
+```
