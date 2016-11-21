@@ -35,7 +35,7 @@ a loop. However, note that:
   that will not be easy for hardware prefetching to follow.
 
 All of these issues arise from the compressed-storage layout and indexing that
-`taylor<>` uses (see [[Taylor Indices]]). A strategy for refactoring Loop 2 is
+`taylor<>` uses (see [[Taylor-Indices]]). A strategy for refactoring Loop 2 is
 sketched out below; it introduces additional FLOPs but avoids thread divergence
 or full manual unrolling.
 
