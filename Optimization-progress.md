@@ -84,3 +84,11 @@ Octotiger was configured with:
         -DOCTOTIGER_WITH_SILO=OFF \
         $HOME/src/octotiger
 ```
+Octotiger was executed with:
+```
+-Disableoutput -Problem=moving_star -Max_level=4 -Stopstep=1 --hpx:threads=68
+```
+Here is a view of an OTF2 trace of Octotiger in Vampir 8.5:
+[![link](data/vampir-2016-11-21.png)](https://github.com/STEllAR-GROUP/octotiger/wiki/data/vampir-2016-11-21.png)
+Here is a view of an APEX concurrency view of the same execution:
+[![link](data/concurrency-2016-11-21.png)](https://github.com/STEllAR-GROUP/octotiger/wiki/data/concurrency-2016-11-21.png)
