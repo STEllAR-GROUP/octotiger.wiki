@@ -6,3 +6,5 @@ In order to use the [Vc](https://github.com/VcDevel/Vc) library with OctoTiger, 
     cmake -DHPX_WITH_DATAPAR_VC=On -DVc_ROOT=<Vc_installation_dir> ...
 ```
 * Build OctoTiger as usual, it should pick up the datapar functionality from HPX's build system
+
+# NOTE: Vc will not build with Intel 17 compilers on KNL. - Kevin
