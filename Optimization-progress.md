@@ -92,3 +92,8 @@ Here is a view of an OTF2 trace of Octotiger in Vampir 8.5:
 [![link](data/vampir-2016-11-21.png)](https://github.com/STEllAR-GROUP/octotiger/wiki/data/vampir-2016-11-21.png)
 Here is a view of an APEX concurrency view of the same execution:
 [![link](data/concurrency-2016-11-21.png)](https://github.com/STEllAR-GROUP/octotiger/wiki/data/concurrency-2016-11-21.png)
+
+Several questions/observations about this execution:
+* I requested two iterations. Why does it look like four? There appears to be a period halfway through an iteration where concurrency drops to near zero.
+* One worker (#27) appears to do nothing. 
+* The overall concurrency is poor - the hardware is less than half utilized on average.
