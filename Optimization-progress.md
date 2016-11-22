@@ -97,6 +97,6 @@ Here is a view of an APEX concurrency view of the same execution (sampled every 
 
 Several questions/observations about this execution:
 * I requested two iterations. Why does it look like four? There appears to be a period halfway through an iteration where concurrency drops to near zero.
-* One worker (#27) appears to do nothing. 
+* One worker (#27) appears to do nothing. That is actually the APEX background task, updating the APEX profile - none of that work is measured by APEX, hence the apparent "idle" thread.
 * The overall concurrency is poor - the hardware is less than half utilized on average.
 * If Vampir zooms in on the trace, concurrency is obviously poor.
