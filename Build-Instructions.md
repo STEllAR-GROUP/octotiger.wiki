@@ -185,6 +185,7 @@ cmake \
 
 make -j8
 cd ../..
+```
 ## Running Octotiger (one locality)
 ```
 salloc -N 1 -p knl -C knl,quad,flat -t 30:00 -A xpress
