@@ -7,7 +7,7 @@ In order to use the [Vc](https://github.com/VcDevel/Vc) library with OctoTiger, 
 ```
 * Build OctoTiger as usual, it should pick up the datapar functionality from HPX's build system
 
-# Build instructions for Cori@NERSC with APEX
+# Build instructions for HPX on Cori@NERSC (with APEX) and Octotiger
 ## Set the environment
 ```
 module swap craype-haswell craype-mic-knl
@@ -161,3 +161,27 @@ cmake \
 make -j8 core components examples
 cd ../..
 ```
+## Build Octotiger!
+```
+cd src
+if [ ! -d octotiger ] ; then
+    git clone git@github.com:STEllAR-GROUP/octotiger.git
+fi
+cd octotiger
+git pull
+cd ..
+
+rm -rf octotiger-build
+mkdir -p octotiger-build
+cd octotiger-build
+#-DHPX_IGNORE_COMPILER_COMPATIBILITY=ON \
+cmake \
+-DCMAKE_TOOLCHAIN_FILE=/project/projectdirs/xpress/hpx-lsu-cori-II/src/hpx/cmake/toolchains/CrayKNL.cmake \
+-DCMAKE_PREFIX_PATH=/project/projectdirs/xpress/hpx-lsu-cori-II/src/hpx-build \
+-DHPX_WITH_MALLOC=tcmalloc \
+-DCMAKE_BUILD_TYPE=RelWithDebInfo \
+-DOCTOTIGER_WITH_SILO=OFF \
+/project/projectdirs/xpress/hpx-lsu-cori-II/src/octotiger
+
+make -j8
+cd ../..
