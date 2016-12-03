@@ -7,7 +7,7 @@ In order to use the [Vc](https://github.com/VcDevel/Vc) library with OctoTiger, 
 ```
 * Build OctoTiger as usual, it should pick up the datapar functionality from HPX's build system
 
-# Build instructions for HPX on Cori@NERSC (with APEX) and Octotiger
+# Build instructions for HPX (with APEX) and Octotiger on Cori@NERSC for the KNLs
 ## Set the environment
 ```
 module swap craype-haswell craype-mic-knl
@@ -185,3 +185,15 @@ cmake \
 
 make -j8
 cd ../..
+## Running Octotiger (one locality)
+```
+salloc -N 1 -p knl -C knl,quad,flat -t 30:00 -A xpress
+(wait for allocation...)
+rm -rf *.chk
+rm -rf step.dat
+rm -rf OTF2_archive
+export APEX_OTF2=1  # enables OTF2 output
+export APEX_PROC_STAT=0  # disables background checking of system counters (there's a bug Kevin needs to fix)
+export APEX_PROCESS_ASYNC_STATE=0  # reduces overhead of APEX from ~1.5% to even less than that
+./src/octotiger-build/octotiger -Disableoutput -Problem=moving_star -Max_level=4 -Stopstep=0 --hpx:threads=68
+```
