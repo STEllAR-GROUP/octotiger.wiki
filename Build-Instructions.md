@@ -35,5 +35,129 @@ export CXXFLAGS=-fPIC
 make clean
 make MPICC=mpicc_disabled CC=icc CXX=icpc CFLAGS=-fPIC CXXFLAGS=-fPIC LDFLAGS=-fPIC -j
 make MPICC=mpicc_disabled CC=icc CXX=icpc CFLAGS=-fPIC CXXFLAGS=-fPIC LDFLAGS=-fPIC install prefix=/project/projectdirs/xpress/hpx-lsu-cori-II/activeharmony
+cd ../..
+```
+## Build OTF2 (for APEX)
+```
+cd src
+if [ ! -d apex-otf2 ] ; then
+    git clone git@github.com:nchaimov/apex-otf2.git
+fi
+cd apex-otf2
+git pull
+git clean -f
+git reset --hard
+export CC=icc
+export CXX=icpc
+./configure CFLAGS=-fPIC CXXFLAGS=-fPIC CC=icc CXX=icpc --prefix=/project/projectdirs/xpress/hpx-lsu-cori-II/otf2 --enable-shared
+make 
+make install
+cd ../..
+```
+## Build Hwloc (for HPX)
+```
+cd src
+if [ ! -d hwloc-1.11.5 ] ; then
+    if [ ! -f hwloc-1.11.5.tar.bz2 ] ; then
+        wget https://www.open-mpi.org/software/hwloc/v1.11/downloads/hwloc-1.11.5.tar.bz2
+    fi
+    tar xvjf hwloc-1.11.5.tar.bz2
+fi
+
+mkdir -p hwloc-1.11.5/build
+cd hwloc-1.11.5/build
+../configure --prefix=/project/projectdirs/xpress/hpx-lsu-cori-II/hwloc
+make -j8
+make install
+cd ../..
+```
+## Build Vc (for HPX)
+```
+cd src
+if [ ! -d Vc ] ; then
+    git clone git@github.com:VcDevel/Vc.git
+fi
+cd Vc
+git pull
 cd ..
+
+rm -rf Vc-build
+mkdir -p Vc-build
+cd Vc-build
+export CC=icc
+export CXX=icpc
+export FC=ifort
+flags="-xmic-avx512 -D__CRAYXC -D__CRAY_MIC_KNL -D__CRAYXT_COMPUTE_LINUX_TARGET -fPIC -Ofast"
+cmake \
+-DCMAKE_CXX_COMPILER="icpc" \
+-DCMAKE_C_COMPILER="icc" \
+-DCMAKE_C_FLAGS="$flags" \
+-DCMAKE_Fortran_FLAGS="$flags" \
+-DCMAKE_CXX_FLAGS="$flags" \
+-DCMAKE_BUILD_TYPE=Release \
+-DCMAKE_INSTALL_PREFIX=. \
+-DBUILD_TESTING=OFF \
+/project/projectdirs/xpress/hpx-lsu-cori-II/src/Vc
+
+make VERBOSE=1
+make install
+cd ../..
+```
+## Build gperftools (for HPX - tcmalloc)
+```
+cd src
+if [ ! -d gperftools-2.5 ] ; then
+    if [ ! -f gperftools-2.5.tar.gz ] ; then
+        wget https://github.com/gperftools/gperftools/releases/download/gperftools-2.5/gperftools-2.5.tar.gz
+    fi
+    tar xvzf gperftools-2.5.tar.gz
+fi
+
+cd gperftools-2.5
+export CC=icc
+export CXX=icpc
+export CFLAGS="-xmic-avx512 -D__CRAYXC -D__CRAY_MIC_KNL -D__CRAYXT_COMPUTE_LINUX_TARGET -fPIC"
+export CXXFLAGS="-xmic-avx512 -D__CRAYXC -D__CRAY_MIC_KNL -D__CRAYXT_COMPUTE_LINUX_TARGET -fPIC"
+make clean
+./configure --host=x86_64 --prefix=/project/projectdirs/xpress/hpx-lsu-cori-II/gperftools --enable-shared
+make -j8
+make install
+cd ../..
+```
+## Build HPX
+```
+cd src
+if [ ! -d hpx ] ; then
+    git clone git@github.com:STEllAR-GROUP/hpx.git
+fi
+cd hpx
+git checkout knl_build
+git pull
+cd apex
+git checkout develop
+git pull
+cd ..
+rm -rf hpx-build
+mkdir -p hpx-build
+cd hpx-build
+cmake \
+-DCMAKE_TOOLCHAIN_FILE=/project/projectdirs/xpress/hpx-lsu-cori-II/src/hpx/cmake/toolchains/CrayKNL.cmake \
+-DCMAKE_BUILD_TYPE=Release \
+-DBOOST_ROOT=$BOOST_ROOT \
+-DHPX_WITH_MALLOC=tcmalloc \
+-DTCMALLOC_ROOT=/project/projectdirs/xpress/hpx-lsu-cori-II/gperftools \
+-DHWLOC_ROOT=/project/projectdirs/xpress/hpx-lsu-cori-II/hwloc \
+-DCMAKE_INSTALL_PREFIX=. \
+-DHPX_WITH_APEX=TRUE \
+-DHPX_WITH_APEX_NO_UPDATE=TRUE \
+-DAPEX_WITH_ACTIVEHARMONY=TRUE \
+-DACTIVEHARMONY_ROOT=/project/projectdirs/xpress/hpx-lsu-cori-II/activeharmony \
+-DAPEX_WITH_OTF2=TRUE \
+-DOTF2_ROOT=/project/projectdirs/xpress/hpx-lsu-cori-II/otf2 \
+-DHPX_WITH_DATAPAR_VC=On \
+-DVc_ROOT=/project/projectdirs/xpress/hpx-lsu-cori-II/src/Vc-build \
+/project/projectdirs/xpress/hpx-lsu-cori-II/src/hpx
+
+make -j8 core components examples
+cd ../..
 ```
