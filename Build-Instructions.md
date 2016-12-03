@@ -133,9 +133,6 @@ fi
 cd hpx
 git checkout knl_build
 git pull
-cd apex
-git checkout develop
-git pull
 cd ..
 rm -rf hpx-build
 mkdir -p hpx-build
