@@ -101,8 +101,87 @@ Several questions/observations about this execution:
 * The overall concurrency is poor - the hardware is less than half utilized on average.
 * If Vampir zooms in on the trace, concurrency is obviously poor.
 
-##Update Dec. 8, 2016
+# Update Dec. 8, 2016
 
+The build process was streamlined and improved. I created a KNL toolchain file for HPX that provides the settings for building on "normal" socket-based KNLs.  
+
+The new toolchain file:
+```
+# Copyright (c) 2016 Kevin Huck
+#
+# Distributed under the Boost Software License, Version 1.0. (See accompanying
+# file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
+#
+# This is the default toolchain file to be used with Intel Xeon KNLs. It sets
+# the appropriate compile flags and compiler such that HPX will compile.
+# Note that you still need to provide Boost, hwloc and other utility libraries
+# like a custom allocator yourself.
+#
+
+# Set the Cray Compiler Wrapper
+set(CMAKE_CXX_COMPILER icpc)
+set(CMAKE_C_COMPILER icc)
+set(CMAKE_Fortran_COMPILER ifort)
+set(CMAKE_C_FLAGS_INIT "-xMIC-AVX512" CACHE STRING "")
+set(CMAKE_SHARED_LIBRARY_C_FLAGS "-fPIC" CACHE STRING "")
+set(CMAKE_SHARED_LIBRARY_CREATE_C_FLAGS "-fPIC" CACHE STRING "")
+set(CMAKE_CXX_FLAGS_INIT "-xMIC-AVX512" CACHE STRING "")
+set(CMAKE_SHARED_LIBRARY_CXX_FLAGS "-fPIC" CACHE STRING "")
+set(CMAKE_SHARED_LIBRARY_CREATE_CXX_FLAGS "-fPIC" CACHE STRING "")
+set(CMAKE_Fortran_FLAGS_INIT "-xMIC-AVX512" CACHE STRING "")
+set(CMAKE_SHARED_LIBRARY_Fortran_FLAGS "-fPIC" CACHE STRING "")
+set(CMAKE_SHARED_LIBRARY_CREATE_Fortran_FLAGS "-shared" CACHE STRING "")
+set(HPX_WITH_PARCELPORT_TCP ON CACHE BOOL "")
+set(HPX_WITH_PARCELPORT_MPI ON CACHE BOOL "")
+set(HPX_WITH_PARCELPORT_MPI_MULTITHREADED OFF CACHE BOOL "")
+
+# We default to system as our allocator on the KNL
+if(NOT DEFINED HPX_WITH_MALLOC)
+  set(HPX_WITH_MALLOC "system" CACHE STRING "")
+endif()
+
+# Set the TBBMALLOC_PLATFORM correctly so that find_package(TBBMalloc) sets the
+# right hints
+set(TBBMALLOC_PLATFORM "mic-knl" CACHE STRING "")
+
+# We have a bunch of cores on the MIC ... increase the default
+set(HPX_WITH_MAX_CPU_COUNT "512" CACHE STRING "")
+
+# RDTSC is available on Xeon/Phis
+set(HPX_WITH_RDTSC ON CACHE BOOL "")
+```
+The new HPX config:
+```
+    cmake \
+    -DCMAKE_TOOLCHAIN_FILE=$HOME/src/hpx-lsu/cmake/toolchains/KNL.cmake \
+    -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+    -DBOOST_ROOT=/usr/local/packages/boost/1.61.0-knl \
+    -DHPX_WITH_DATAPAR_VC=On -DVc_ROOT=$HOME/src/operation_gordon_bell/Vc-icc \
+    -DCMAKE_INSTALL_PREFIX=. \
+    -DHPX_WITH_MALLOC=tcmalloc \
+    -DTCMALLOC_ROOT=${startdir}/gperftools \
+    -DHWLOC_ROOT=${startdir}/hwloc \
+    -DHPX_WITH_APEX=TRUE \
+    -DHPX_WITH_APEX_NO_UPDATE=TRUE \
+    -DAPEX_WITH_ACTIVEHARMONY=TRUE \
+    -DACTIVEHARMONY_ROOT=${HOME}/install/activeharmony/4.6.0-knl \
+    -DAPEX_WITH_OTF2=TRUE \
+    -DOTF2_ROOT=${HOME}/install/otf2/2.0-knl \
+    ${HOME}/src/hpx-lsu
+
+```
+Octotiger was configured with:
+```
+    cmake \
+        -DCMAKE_PREFIX_PATH=$HOME/src/operation_gordon_bell/build-knl \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DOCTOTIGER_WITH_SILO=OFF \
+        $HOME/src/octotiger
+```
+Octotiger was executed with:
+```
+-Disableoutput -Problem=moving_star -Max_level=4 -Stopstep=1 --hpx:threads=68
+```
 Here is an updated view of the same problem, with the current code on Dec. 8, 2016:
 [![link](data/vampir-2016-12-08_68.png)](https://github.com/STEllAR-GROUP/octotiger/wiki/data/vampir-2016-12-08_68.png)
 
