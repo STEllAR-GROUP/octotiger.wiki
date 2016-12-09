@@ -182,15 +182,3 @@ Octotiger was executed with (${threads} was set to 68, 136, 208, 272):
 ```
 -Disableoutput -Problem=moving_star -Max_level=4 -Stopstep=1 --hpx:threads=${threads} -Ihpx.stacks.use_guard_pages=0
 ```
-Here is an updated view of the same problem, with the current code on Dec. 8, 2016:
-[![link](data/vampir-2016-12-08_68.png)](https://github.com/STEllAR-GROUP/octotiger/wiki/data/vampir-2016-12-08_68.png)
-
-Here is a comparison view using different amounts of hyperthreads - performance does not improve significantly in any case:
-[![link](data/vampir-2016-12-08_68-272.png)](https://github.com/STEllAR-GROUP/octotiger/wiki/data/vampir-2016-12-08_68-272.png)
-
-Observations:
-* The concurrency is better, but not good. It maxes out at 80%, and it typically 60%.
-* The APEX overheads have been removed.
-* System behavior seems to account for the drops in concurrency. I (Kevin) suspect that there is contention between the threads for a constrained resource.
-* Is it my imagination or did performance get worse? It took ~540 seconds for 2 iterations? I will have to double check that the vectorization happened as expected. I did remove -march=native and -Ofast...
-* Next step: try running Octotiger in ThreadSpotter to determine the inefficiencies.
