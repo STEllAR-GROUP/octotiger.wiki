@@ -97,6 +97,20 @@ Here is a view of an APEX concurrency view of the same execution (sampled every 
 
 Several questions/observations about this execution:
 * I requested two iterations. Why does it look like four? There appears to be a period halfway through an iteration where concurrency drops to near zero.
-* One worker (#27) appears to do nothing. That is actually the APEX background task, updating the APEX profile - none of that work is measured by APEX, hence the apparent "idle" thread.
+* One worker (#27) appears to do nothing. That is actually the APEX background task, updating the APEX profile - none of that work is measured by APEX, hence the apparent "idle" thread. That's been fixed. (see below)
 * The overall concurrency is poor - the hardware is less than half utilized on average.
 * If Vampir zooms in on the trace, concurrency is obviously poor.
+
+##Update Dec. 8, 2016
+
+Here is an updated view of the same problem, with the current code on Dec. 8, 2016:
+[![link](data/vampir-2016-12-08_68.png)](https://github.com/STEllAR-GROUP/octotiger/wiki/data/vampir-2016-12-08_68.png)
+
+Here is a comparison view using different amounts of hyperthreads - performance does not improve significantly in any case:
+[![link](data/vampir-2016-12-08_68-272.png)](https://github.com/STEllAR-GROUP/octotiger/wiki/data/vampir-2016-12-08_68-272.png)
+
+Observations:
+* The concurrency is better, but not good. It maxes out at 80%, and it typically 60%.
+* The APEX overheads have been removed.
+* System behavior seems to account for the drops in concurrency. I (Kevin) suspect that there is contention between the threads for a constrained resource.
+* Next step: try running Octotiger in ThreadSpotter to determine the inefficiencies.
