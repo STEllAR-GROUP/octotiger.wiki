@@ -185,4 +185,4 @@ Octotiger was executed with (${threads} was set to 68, 136, 208, 272):
 # Threadspotter Results
 
 Kevin executed octotiger on a 24 core node with two sandy bridge processors. This run was tracked with ThreadSpotter, a performance tool for measuring cache performance and contention between threads. 
-[The report is available here.](http://www.nic.uoregon.edu/~khuck/ts/acumem-report/front.html)
+[The report is available here.](http://www.nic.uoregon.edu/~khuck/ts/acumem-report/front.html) While bandwidth doesn't seem to be a problem... latency, locality and contention are.
