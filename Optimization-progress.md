@@ -182,3 +182,7 @@ Octotiger was executed with (${threads} was set to 68, 136, 208, 272):
 ```
 -Disableoutput -Problem=moving_star -Max_level=4 -Stopstep=1 --hpx:threads=${threads} -Ihpx.stacks.use_guard_pages=0
 ```
+# Threadspotter Results
+
+Kevin executed octotiger on a 24 core node with two sandy bridge processors. This run was tracked with ThreadSpotter, a performance tool for measuring cache performance and contention between threads. 
+[The report is available here.](http://www.nic.uoregon.edu/~khuck/ts/acumem-report/front.html)
