@@ -5,4 +5,5 @@ A list of available documents:
 * [[Taylor Indicies]], [[taylor-set_basis Refactoring]]
 * [[Bryce's notes]]
 * [[David's notes]]
+* [[Patrick's notes with respect to numerics]]
 
