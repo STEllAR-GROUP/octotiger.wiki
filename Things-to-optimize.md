@@ -1,0 +1,1 @@
+* [Set boundary](https://github.com/STEllAR-GROUP/octotiger/blob/master/src/grid.cpp#L145)
