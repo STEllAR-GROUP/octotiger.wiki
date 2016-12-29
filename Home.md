@@ -6,4 +6,5 @@ A list of available documents:
 * [[Bryce's notes]]
 * [[David's notes]]
 * [[Patrick's notes with respect to numerics]]
+* [[UML diagramms]]
 
