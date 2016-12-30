@@ -119,10 +119,10 @@ fi
 cd gperftools-2.5
 export CC=icc
 export CXX=icpc
-export CFLAGS="-xmic-avx512 -D__CRAYXC -D__CRAY_MIC_KNL -D__CRAYXT_COMPUTE_LINUX_TARGET -fPIC"
-export CXXFLAGS="-xmic-avx512 -D__CRAYXC -D__CRAY_MIC_KNL -D__CRAYXT_COMPUTE_LINUX_TARGET -fPIC"
+export CFLAGS="-axMIC-AVX512 -fPIC"
+export CXXFLAGS="-axMIC-AVX512 -fPIC"
 make clean
-./configure --host=x86_64 --prefix=/project/projectdirs/xpress/hpx-lsu-cori-II/gperftools --enable-shared
+./configure --prefix=/project/projectdirs/xpress/hpx-lsu-cori-II/gperftools --enable-shared=yes --enable-static=no
 make -j8
 make install
 cd ../..
