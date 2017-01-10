@@ -15,7 +15,9 @@ HPX, Vc and octotiger should be built with the script provided by @khuck that ca
 ```
 /project/projectdirs/xpress/hpx-lsu-cori-II
 ```
- directory on NERSC resources. See the README there.  If you have access to that directory, you shouldn't need to build any of the dependent libraries, just HPX and Octotiger.
+ directory on NERSC resources. See the README there. 
+
+Instead of building octotiger with all dependencies, you can also use the built libraries that can be found in the `knl-build` subfolder. However, using them might require some minor changes to the build scripts.
 
 ## Running Octotiger (one locality)
 
