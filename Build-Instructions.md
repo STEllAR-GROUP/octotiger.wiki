@@ -26,6 +26,7 @@ Important: If octotiger crashes unexpectedly, it is possible that the thread sta
 to the octotiger command.
 The current default stack size is `0xC000` bytes.
 
+To run octotiger with APEX:
 ```
 salloc -N 1 -p knl -C knl,quad,flat -t 30:00 -A xpress
 (wait for allocation...)
@@ -38,16 +39,18 @@ export APEX_PROCESS_ASYNC_STATE=0  # reduces overhead of APEX from ~1.5% to even
 ./src/octotiger-build/octotiger -Disableoutput -Problem=moving_star -Max_level=4 -Stopstep=0 --hpx:threads=68
 ```
 
-If APEX insn't enabled running octotiger is a bit easier:
+If APEX insn't enabled:
 ```
 salloc -N 1 -p knl -C knl,quad,flat -t 30:00 -A xpress
 (wait for allocation...)
 ./src/octotiger-build/octotiger -Disableoutput -Problem=moving_star -Max_level=4 -Stopstep=0 --hpx:threads=68
 ```
-Notice that to use the MCDRAM of the KNLs, you have to use `numactl`:
+
+Notice that to control the MCDRAM/DRAM of the KNLs, you have to use `numactl`:
 ```
 salloc -N 1 -p knl -C knl,quad,flat -t 30:00 -A xpress
 (wait for allocation...)
 numactl -m 1 ./src/octotiger-build/octotiger -Disableoutput -Problem=moving_star -Max_level=4 -Stopstep=0 --hpx:threads=68
 ```
+`-m 1` indicates that the MCDRAM should be used. For more, see [the NERSC website](http://www.nersc.gov/users/computational-systems/cori/application-porting-and-performance/example-application-for-emgeo-code/).
 
