@@ -11,7 +11,11 @@ In order to use the [Vc](https://github.com/VcDevel/Vc) library with OctoTiger, 
 
 # Build instructions for HPX (with APEX) and Octotiger on Cori@NERSC for the KNLs
 
-HPX, Vc and octotiger should be built with the script provided by @khuck that can be found in the /project/projectdirs/xpress/hpx-lsu-cori-II directory on NERSC resources. See the README there.  If you have access to that directory, you shouldn't need to build any of the dependent libraries, just HPX and Octotiger.
+HPX, Vc and octotiger should be built with the script provided by @khuck that can be found in the 
+```
+/project/projectdirs/xpress/hpx-lsu-cori-II
+```
+ directory on NERSC resources. See the README there.  If you have access to that directory, you shouldn't need to build any of the dependent libraries, just HPX and Octotiger.
 
 ## Running Octotiger (one locality)
 ```
