@@ -18,6 +18,14 @@ HPX, Vc and octotiger should be built with the script provided by @khuck that ca
  directory on NERSC resources. See the README there.  If you have access to that directory, you shouldn't need to build any of the dependent libraries, just HPX and Octotiger.
 
 ## Running Octotiger (one locality)
+
+Important: If octotiger crashes unexpectedly, it is possible that the thread stack size has to be increased. For that, add the parameter 
+```
+--hpx:ini=hpx.stacks.small_size=0xC0000
+```
+to the octotiger command.
+The current default stack size is `0xC000` bytes.
+
 ```
 salloc -N 1 -p knl -C knl,quad,flat -t 30:00 -A xpress
 (wait for allocation...)
@@ -42,3 +50,4 @@ salloc -N 1 -p knl -C knl,quad,flat -t 30:00 -A xpress
 (wait for allocation...)
 numactl -m 1 ./src/octotiger-build/octotiger -Disableoutput -Problem=moving_star -Max_level=4 -Stopstep=0 --hpx:threads=68
 ```
+
