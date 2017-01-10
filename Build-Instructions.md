@@ -25,3 +25,16 @@ export APEX_PROC_STAT=0  # disables background checking of system counters (ther
 export APEX_PROCESS_ASYNC_STATE=0  # reduces overhead of APEX from ~1.5% to even less than that
 ./src/octotiger-build/octotiger -Disableoutput -Problem=moving_star -Max_level=4 -Stopstep=0 --hpx:threads=68
 ```
+
+If APEX insn't enabled running octotiger is a bit easier:
+```
+salloc -N 1 -p knl -C knl,quad,flat -t 30:00 -A xpress
+(wait for allocation...)
+./src/octotiger-build/octotiger -Disableoutput -Problem=moving_star -Max_level=4 -Stopstep=0 --hpx:threads=68
+```
+Notice that to use the MCDRAM of the KNLs, you have to use `numactl`:
+```
+salloc -N 1 -p knl -C knl,quad,flat -t 30:00 -A xpress
+(wait for allocation...)
+numactl -m 1 ./src/octotiger-build/octotiger -Disableoutput -Problem=moving_star -Max_level=4 -Stopstep=0 --hpx:threads=68
+```
