@@ -17,7 +17,7 @@ HPX, Vc and octotiger should be built with the script provided by @khuck that ca
 ```
  directory on NERSC resources. See the README there. 
 
-**Warning**: Due to a cori bug, you have to `module unload darshan` in every new shell. Otherwise, you applications will link against darshan, which is not available on cori.
+**Warning**: Due to a cori bug, you have to manually `module unload darshan` in every new shell, but the command in your .bashrc.ext doesn't resolve this issue. If you forget to do this, your applications will link against darshan, which is not available on cori.
 
 Instead of building octotiger with all dependencies, you can also use the built libraries that can be found in the `knl-build` subfolder. However, using them might require some minor changes to the build scripts.
 
