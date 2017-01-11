@@ -58,3 +58,12 @@ numactl -m 1 ./src/octotiger-build/octotiger -Disableoutput -Problem=moving_star
 ```
 `-m 1` indicates that the MCDRAM should be used. For more, see [the NERSC website](http://www.nersc.gov/users/computational-systems/cori/application-porting-and-performance/example-application-for-emgeo-code/).
 
+# If octotiger crashes
+
+If the error message says something with insufficient resources, similar to this:
+```
+  what():  mmap() failed to allocate thread stack due to insufficient resources, increase /proc/sys/vm/max_map_count or add -Ihpx.stacks.use_guard_pages=0 to the command line: HPX(unhandled_exception)
+```
+Then add the flag `-Ihpx.stacks.use_guard_pages=0`.
+
+If octotiger crashes with a segfault, always to increase the stack size by adding the parameter `--hpx:ini=hpx.stacks.small_size=0xC0000`.
