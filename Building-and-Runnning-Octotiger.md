@@ -9,7 +9,7 @@ In order to use the [Vc](https://github.com/VcDevel/Vc) library with OctoTiger, 
 ```
 * Build OctoTiger as usual, it should pick up the datapar functionality from HPX's build system
 
-# Build instructions for HPX (with APEX) and Octotiger on Cori@NERSC for the KNLs
+# Build Instructions for HPX (with APEX) and Octotiger on Cori@NERSC for the KNLs
 
 HPX, Vc and octotiger should be built with the script provided by @khuck that can be found in the 
 ```
