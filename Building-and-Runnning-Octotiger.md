@@ -1,4 +1,4 @@
-# Building HPX on a desktop/notebook machine
+# Building HPX on a Desktop/Notebook Machine
 
 In order to use the [Vc](https://github.com/VcDevel/Vc) library with OctoTiger, HPX must be configured using it. OctoTiger will pick up the appropriate settings from the HPX build system:
 
@@ -58,7 +58,7 @@ numactl -m 1 ./src/octotiger-build/octotiger -Disableoutput -Problem=moving_star
 ```
 `-m 1` indicates that the MCDRAM should be used. For more, see [the NERSC website](http://www.nersc.gov/users/computational-systems/cori/application-porting-and-performance/example-application-for-emgeo-code/).
 
-# If octotiger crashes
+## If Octotiger Crashes
 
 If the error message says something with insufficient resources, similar to this:
 ```
