@@ -66,4 +66,4 @@ If the error message says something with insufficient resources, similar to this
 ```
 Then add the flag `-Ihpx.stacks.use_guard_pages=0`.
 
-If octotiger crashes with a segfault, always to increase the stack size by adding the parameter `--hpx:ini=hpx.stacks.small_size=0xC0000`.
+If octotiger crashes with a segfault, it is possible that the stack space is too small. Increase the stack size by adding the parameter `--hpx:ini=hpx.stacks.small_size=0xC0000` (from C000 bytes).
