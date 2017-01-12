@@ -1,6 +1,6 @@
 A list of available documents:
 
-* [[Build Instructions]]
+* [[Building and Runnning Octotiger]]
 * [[Optimization progress]]
 * [[Taylor Indicies]], [[taylor-set_basis Refactoring]]
 * [[Bryce's notes]]
