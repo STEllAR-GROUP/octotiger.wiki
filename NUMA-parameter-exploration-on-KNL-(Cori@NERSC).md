@@ -22,10 +22,9 @@ Here is the summary:
 |     quad|      cache|   balanced|       |4.32734|7.15081|119.433|
 |     quad|     hybrid|    compact|       |4.54470|9.35072|210.384|
 |     quad|     hybrid|    scatter|       |3.76888|7.10408|119.168|
-|     quad|     hybrid|   balanced|       |
+|     quad|     hybrid|   balanced|       |2.75204|6.96220|119.154|
 
 The following modes will be tested soon:
-* quad,hybrid
 * snc2,flat
 * snc2,cache
 * snc2,hybrid
