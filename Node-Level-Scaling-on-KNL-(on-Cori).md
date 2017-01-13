@@ -1,4 +1,4 @@
-On this page, we track the progress on the node-level scaling front.
+On this page, we track the state of node-level scaling on KNL (on Cori).
 
 Current state:
 * Drop in parallel efficiency even for only 2 threads
