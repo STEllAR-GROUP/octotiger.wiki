@@ -1,4 +1,4 @@
-This is document the progress made while working on the code. For now it shows results for local only operation. All results below are gathered using this command line:
+This documents the progress made while working on the code. For now it shows results for local only operation. All results below are gathered using this command line:
 ```
 -Disableoutput -Problem=moving_star -Max_level=6 -Stopstep=1 -Xscale=32 \
     -Odt=0.5 -Stoptime=0.1 --hpx:threads=6
