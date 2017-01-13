@@ -10,14 +10,14 @@ The Octotiger application was executed with 2 different numactl settings and thr
 |     quad|       flat|   balanced|   -m 1|    4.41642|6.91154|    0.000115123|118.923|
 
 The following modes will be tested soon:
-quad,cache
-quad,hybrid
-snc2,flat
-snc2,cache
-snc2,hybrid
-snc4,flat
-snc4,cache
-snc4,hybrid
+* quad,cache
+* quad,hybrid
+* snc2,flat
+* snc2,cache
+* snc2,hybrid
+* snc4,flat
+* snc4,cache
+* snc4,hybrid
 
 Here are the HPX bind specifics for each run:
 
