@@ -1,7 +1,7 @@
 The Octotiger application was executed with 2 different numactl settings and three HPX bind parameters, using an allocation of "knl,quad,flat".  Here is the summary:
 
 | Binding|numactl|Computation| Regrid|Find Localities|  Total|
-|--------|-------|-----------|-------|---------------|-------|
+|--------|-------|----------:|------:|--------------:|------:|
 | compact|   -m 0|    7.56811|9.23650|    0.000149371|206.719|
 | compact|   -m 1|    3.62402|9.19225|    0.000219390|208.408|
 | scatter|   -m 0|    3.18884|6.83862|    0.000107392|118.547|
