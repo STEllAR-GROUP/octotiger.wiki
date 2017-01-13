@@ -9,15 +9,17 @@ Here is the summary:
 
 |NUMA Mode|Memory Mode|HPX Binding|numactl|Computation| Regrid|  Total|
 |---------|-----------|-----------|-------|----------:|------:|------:|
-|     quad|       flat|    compact|   -m 0|    7.56811|9.23650|206.719|
-|     quad|       flat|    compact|   -m 1|    3.62402|9.19225|208.408|
-|     quad|       flat|    scatter|   -m 0|    3.18884|6.83862|118.547|
-|     quad|       flat|    scatter|   -m 1|    3.09396|6.89953|119.315|
-|     quad|       flat|   balanced|   -m 0|    5.59823|6.88120|118.767|
-|     quad|       flat|   balanced|   -m 1|    4.41642|6.91154|118.923|
+|     quad|       flat|    compact|   -m 0|7.56811|9.23650|206.719|
+|     quad|       flat|    compact|   -m 1|3.62402|9.19225|208.408|
+|     quad|       flat|    scatter|   -m 0|3.18884|6.83862|118.547|
+|     quad|       flat|    scatter|   -m 1|3.09396|6.89953|119.315|
+|     quad|       flat|   balanced|   -m 0|5.59823|6.88120|118.767|
+|     quad|       flat|   balanced|   -m 1|4.41642|6.91154|118.923|
+|     quad|      cache|    compact|       |9.77688|9.37835|210.503|
+|     quad|      cache|    scatter|       |3.78501|7.08007|119.634|
+|     quad|      cache|   balanced|       |4.32734|7.15081|119.433|
 
 The following modes will be tested soon:
-* quad,cache
 * quad,hybrid
 * snc2,flat
 * snc2,cache
@@ -508,4 +510,3 @@ locality: 0
    Regrid: 6.91154
    Find Localities: 0.000115123
 ```
-
