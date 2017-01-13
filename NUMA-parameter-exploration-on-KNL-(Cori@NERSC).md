@@ -5,6 +5,8 @@ The Octotiger application was executed with 2 different numactl settings and thr
     --hpx:threads=68 --hpx:print-bind --hpx:bind [compact,scatter,balanced]
 ```
 
+The configurations are taken from the [NERSC support website](http://www.nersc.gov/users/computational-systems/cori/configuration/knl-processor-modes/).
+
 Here is the summary:
 
 |NUMA Mode|Memory Mode|HPX Binding|numactl|Computation| Regrid|  Total|
@@ -18,6 +20,9 @@ Here is the summary:
 |     quad|      cache|    compact|       |9.77688|9.37835|210.503|
 |     quad|      cache|    scatter|       |3.78501|7.08007|119.634|
 |     quad|      cache|   balanced|       |4.32734|7.15081|119.433|
+|     quad|     hybrid|    compact|       |4.54470|9.35072|210.384|
+|     quad|     hybrid|    scatter|       |3.76888|7.10408|119.168|
+|     quad|     hybrid|   balanced|       |
 
 The following modes will be tested soon:
 * quad,hybrid
