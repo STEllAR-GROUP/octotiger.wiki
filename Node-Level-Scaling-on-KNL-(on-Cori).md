@@ -7,11 +7,11 @@ Current state:
 
 The following image shows the runtime of the moving stars problem for different numbers of hpx threads ("-hpx:threads").
 
-![total time ](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/total_time.svg)
+![total time ](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/total_time.png)
 
 This corresponds to the parallel efficiency displayed in the next graph.
 
-![parallel efficieny](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/parallel_efficiency.svg)
+![parallel efficieny](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/parallel_efficiency.png)
 
 
 Console output to individual experiments can be found [here](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/node-level-scaling-2017-01-13.tar).
