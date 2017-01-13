@@ -1,4 +1,11 @@
-The Octotiger application was executed with 2 different numactl settings and three HPX bind parameters, using an allocation of "knl,quad,flat".  Each execution uses the same build, type "Release", with tcmalloc memory management. Here is the summary:
+The Octotiger application was executed with 2 different numactl settings and three HPX bind parameters, using an allocation of "knl,quad,flat".  Each execution uses the same build, type "Release", with tcmalloc memory management. Each test uses the same program arguments:
+```
+/project/projectdirs/xpress/hpx-lsu-cori-II/mic-knl-build/octotiger-tcmalloc-Release/octotiger \
+    -Disableoutput -Problem=moving_star -Max_level=6 -Xscale=32 -Odt=0.5 -Stopstep=0 \
+    --hpx:threads=68 --hpx:print-bind --hpx:bind [compact,scatter,balanced]
+```
+
+Here is the summary:
 
 |NUMA Mode|Memory Mode|HPX Binding|numactl|Computation| Regrid|  Total|
 |---------|-----------|-----------|-------|----------:|------:|------:|
