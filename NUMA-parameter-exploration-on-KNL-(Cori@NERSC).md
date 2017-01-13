@@ -1,4 +1,4 @@
-The Octotiger application was executed with 2 different numactl settings and three HPX bind parameters, using an allocation of "knl,quad,flat".  Here is the summary:
+The Octotiger application was executed with 2 different numactl settings and three HPX bind parameters, using an allocation of "knl,quad,flat".  Each execution uses the same build, type "Release", with tcmalloc memory management. Here is the summary:
 
 |NUMA Mode|Memory Mode|HPX Binding|numactl|Computation| Regrid|Find Localities|  Total|
 |---------|-----------|-----------|-------|----------:|------:|--------------:|------:|
