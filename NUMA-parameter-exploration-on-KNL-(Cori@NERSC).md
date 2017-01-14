@@ -29,16 +29,16 @@ Here is the summary:
 |     snc2|       flat|   balanced| -m 2,3|4.26550|7.74751|125.165|
 |     snc2|      cache|    scatter|       |4.06513|8.13305|125.411|
 |     snc2|      cache|   balanced|       |5.23077|7.99736|124.739|
-|     snc2|     hybrid|    scatter|       ||||
-|     snc2|     hybrid|   balanced|       ||||
-|     snc4|       flat|    scatter| -m 0,1,2,3||||
-|     snc4|       flat|   balanced| -m 4,5,6,7||||
-|     snc4|       flat|    scatter| -m 0,1,2,3||||
-|     snc4|       flat|   balanced| -m 4,5,6,7||||
-|     snc4|      cache|    scatter|       |5.49968|8.16799|138.64|
+|     snc2|     hybrid|    scatter|       |3.44839|7.97843|125.522|
+|     snc2|     hybrid|   balanced|       |4.17951|8.07218|126.278|
+|     snc4|       flat|    scatter| -m 0,1,2,3|3.15802|7.73088|135.786|
+|     snc4|       flat|   balanced| -m 4,5,6,7|5.73402|7.75788|140.611|
+|     snc4|       flat|    scatter| -m 0,1,2,3|3.71595|7.60880|136.678|
+|     snc4|       flat|   balanced| -m 4,5,6,7|2.86013|7.84870|137.640|
+|     snc4|      cache|    scatter|       |5.49968|8.16799|138.640|
 |     snc4|      cache|   balanced|       |3.03578|8.19287|139.325|
-|     snc4|     hybrid|    scatter|       ||||
-|     snc4|     hybrid|   balanced|       ||||
+|     snc4|     hybrid|    scatter|       |2.72542|8.22674|140.961|
+|     snc4|     hybrid|   balanced|       |6.15577|8.25517|139.840|
 
 The following modes will be tested soon:
 * snc2,cache
