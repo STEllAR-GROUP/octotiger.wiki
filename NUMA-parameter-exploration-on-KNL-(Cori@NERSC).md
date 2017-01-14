@@ -40,13 +40,6 @@ Here is the summary:
 |     snc4|     hybrid|    scatter|       |2.72542|8.22674|140.961|
 |     snc4|     hybrid|   balanced|       |6.15577|8.25517|139.840|
 
-The following modes will be tested soon:
-* snc2,cache
-* snc2,hybrid
-* snc4,flat
-* snc4,cache
-* snc4,hybrid
-
 Here are the HPX bind specifics for each run:
 
 # Bind: Compact, numactl -m 0
