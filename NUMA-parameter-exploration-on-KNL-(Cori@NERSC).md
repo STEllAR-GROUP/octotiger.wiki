@@ -27,6 +27,18 @@ Here is the summary:
 |     snc2|       flat|   balanced| -m 2,3|5.09288|7.76328|127.155|
 |     snc2|       flat|    scatter| -m 0,1|3.17282|7.74773|128.688|
 |     snc2|       flat|   balanced| -m 2,3|4.26550|7.74751|125.165|
+|     snc2|      cache|    scatter|       |4.06513|8.13305|125.411|
+|     snc2|      cache|   balanced|       |5.23077|7.99736|124.739|
+|     snc2|     hybrid|    scatter|       ||||
+|     snc2|     hybrid|   balanced|       ||||
+|     snc4|       flat|    scatter| -m 0,1,2,3||||
+|     snc4|       flat|   balanced| -m 4,5,6,7||||
+|     snc4|       flat|    scatter| -m 0,1,2,3||||
+|     snc4|       flat|   balanced| -m 4,5,6,7||||
+|     snc4|      cache|    scatter|       |5.49968|8.16799|138.64|
+|     snc4|      cache|   balanced|       |3.03578|8.19287|139.325|
+|     snc4|     hybrid|    scatter|       ||||
+|     snc4|     hybrid|   balanced|       ||||
 
 The following modes will be tested soon:
 * snc2,cache
