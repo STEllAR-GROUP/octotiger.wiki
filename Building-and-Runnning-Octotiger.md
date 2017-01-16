@@ -21,6 +21,30 @@ HPX, Vc and octotiger should be built with the script provided by @khuck that ca
 
 Instead of building octotiger with all dependencies, you can also use the built libraries that can be found in the `knl-build` subfolder. However, using them might require some minor changes to the build scripts.
 
+## Running Octotiger with REAL SCIENCE RESULTS:
+
+(from an email by Dominic):
+
+For test scaling runs, I have created three startup files of the same initial problem at three different maximum levels of refinement. (The problem setup
+is a q=0.20 double white dwarf system in near equilibrium)
+
+1) 7 level run with 1513 subgrids
+2) 8 level run with 4297 subgrids
+3) 9 level run with 11241 subgrids.
+
+(There is about a ~2.7 increase in workload with each step)
+
+I have uploaded the restart files to google drive here (also saved in /project/projectdirs/xpress/hpx-lsu-cori-II/restart-files): 
+https://drive.google.com/drive/folders/0B_Hf1bEwvJEkS21VMzBSdUg1S0k?usp=sharing
+
+The command line to start from these files are are 
+
+./octotiger --hpx:threads 20 -Problem=dwd -Max_level=$LEVEL -Xscale=4.0 -Eos=wd -Angcon=1  -Restart=restart$LEVEL.chk -Stoptime=0.01
+
+where $LEVEL is 7, 8, or 9. Make sure to use the latest octotiger, a couple of the command line options above require the latest version. 
+
+On the SuperMIC computer, with 32 20 node cores, the 8 level problem takes 70 steps and runs in about a minute and a half. Stoptime can be adjusted for longer or shorter runs.
+
 ## Running Octotiger (one locality)
 
 To run octotiger with APEX:
@@ -33,21 +57,21 @@ rm -rf OTF2_archive
 export APEX_OTF2=1  # enables OTF2 output
 export APEX_PROC_STAT=0  # disables background checking of system counters (there's a bug Kevin needs to fix)
 export APEX_PROCESS_ASYNC_STATE=0  # reduces overhead of APEX from ~1.5% to even less than that
-./src/octotiger-build/octotiger -Disableoutput -Problem=moving_star -Max_level=4 -Stopstep=0 --hpx:threads=68
+srun -n 1 -N 1 ./src/octotiger-build/octotiger -Disableoutput -Problem=moving_star -Max_level=4 -Xscale=32 -Odt=0.5 -Stopstep=0 --hpx:threads=68
 ```
 
 If APEX insn't enabled:
 ```
 salloc -N 1 -p knl -C knl,quad,flat -t 30:00 -A xpress
 (wait for allocation...)
-./src/octotiger-build/octotiger -Disableoutput -Problem=moving_star -Max_level=4 -Stopstep=0 --hpx:threads=68
+srun -n 1 -N 1 ./src/octotiger-build/octotiger -Disableoutput -Problem=moving_star -Max_level=4 -Xscale=32 -Odt=0.5 -Stopstep=0 --hpx:threads=68
 ```
 
 Notice that to control the MCDRAM/DRAM of the KNLs, you have to use `numactl`:
 ```
 salloc -N 1 -p knl -C knl,quad,flat -t 30:00 -A xpress
 (wait for allocation...)
-numactl -m 1 ./src/octotiger-build/octotiger -Disableoutput -Problem=moving_star -Max_level=4 -Stopstep=0 --hpx:threads=68
+srun -n 1 -N 1 numactl -m 1 ./src/octotiger-build/octotiger -Disableoutput -Problem=moving_star -Max_level=4 -Xscale=32 -Odt=0.5 -Stopstep=0 --hpx:threads=68
 ```
 `-m 1` indicates that the MCDRAM should be used. For more, see [the NERSC website](http://www.nersc.gov/users/computational-systems/cori/application-porting-and-performance/example-application-for-emgeo-code/).
 
