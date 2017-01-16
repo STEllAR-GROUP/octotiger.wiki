@@ -23,13 +23,6 @@ Instead of building octotiger with all dependencies, you can also use the built 
 
 ## Running Octotiger (one locality)
 
-Important: If octotiger crashes unexpectedly, it is possible that the thread stack size has to be increased. For that, add the parameter 
-```
---hpx:ini=hpx.stacks.small_size=0xC0000
-```
-to the octotiger command.
-The current default stack size is `0xC000` bytes.
-
 To run octotiger with APEX:
 ```
 salloc -N 1 -p knl -C knl,quad,flat -t 30:00 -A xpress
@@ -60,10 +53,12 @@ numactl -m 1 ./src/octotiger-build/octotiger -Disableoutput -Problem=moving_star
 
 ## If Octotiger Crashes
 
+### Insufficient pages
 If the error message says something with insufficient resources, similar to this:
 ```
   what():  mmap() failed to allocate thread stack due to insufficient resources, increase /proc/sys/vm/max_map_count or add -Ihpx.stacks.use_guard_pages=0 to the command line: HPX(unhandled_exception)
 ```
 Then add the flag `-Ihpx.stacks.use_guard_pages=0`.
 
+### Stack overflow
 If octotiger crashes with a segfault, it is possible that the stack space is too small. Increase the stack size by adding the parameter `--hpx:ini=hpx.stacks.small_size=0xC0000` (from C000 bytes).
