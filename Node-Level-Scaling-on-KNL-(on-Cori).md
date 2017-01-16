@@ -4,6 +4,7 @@ On this page, we track the state of node-level scaling on KNL (on Cori).
 * Drop in parallel efficiency even for only 2 threads
 * Runtime only decreases for ~30 threads, then it starts to increase again
 * Level 5 results will be added soon which will also include idle rate measurements
+* Getting an out-of-memory for level 5 with MCDRAM and level 6 with DRAM
 
 The following image shows the runtime of the moving stars problem for different numbers of hpx threads ("-hpx:threads").
 
@@ -13,6 +14,7 @@ This corresponds to the parallel efficiency displayed in the next graph.
 
 ![parallel efficieny](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/parallel_efficiency.png)
 
+* Experiment with level 6 and one thread ran out of time, messes up parallel efficiency
 
 Console output to individual experiments can be found [here](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/node-level-scaling-2017-01-13.tar).
 
