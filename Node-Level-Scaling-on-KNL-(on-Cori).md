@@ -37,7 +37,7 @@ srun numactl -m 1 ./knl-build/octotiger-Release/octotiger \
 > results/${name}_N${SLURM_NNODES}_t${threads}_l${level}_m1 2>&1
 ```
 
-* These paramter with result in an out-of-memory error for level 5 with MCDRAM and level 6 with DRAM
+* These parameters will result in an out-of-memory error for level 5 with MCDRAM and level 6 with DRAM
 
 And for Dominic's problems:
 ```
