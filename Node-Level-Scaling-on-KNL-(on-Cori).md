@@ -6,13 +6,21 @@ On this page, we track the state of node-level scaling on KNL (on Cori).
 * Level 5 results will be added soon which will also include idle rate measurements
 * Getting an out-of-memory for level 5 with MCDRAM and level 6 with DRAM
 
-The following image shows the runtime of the moving stars problem for different numbers of hpx threads ("-hpx:threads").
+The following graphs display the runtime for different numbers of hpx threads ("-hpx:threads").
 
+For Dominic's model problems:
 ![total time ](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/total_time.png)
 
-This corresponds to the parallel efficiency displayed in the next graph.
+For the moving star problem:
+![total time ](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/total_time_moving_star.png)
 
+This corresponds to the parallel efficiency displayed in the next graphs.
+
+For Dominic's problem:
 ![parallel efficieny](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/parallel_efficiency.png)
+
+For the moving star problem:
+![parallel efficieny](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/parallel_efficiency_moving_star.png)
 
 * Experiment with level 6 and one thread ran out of time, messes up parallel efficiency
 
