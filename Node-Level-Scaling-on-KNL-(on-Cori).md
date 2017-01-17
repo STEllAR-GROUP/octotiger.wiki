@@ -4,7 +4,6 @@ On this page, we track the state of node-level scaling on KNL (on Cori).
 * Drop in parallel efficiency even for only 2 threads
 * Runtime only decreases for ~30 threads, then it starts to increase again
 * Level 5 results will be added soon which will also include idle rate measurements
-* Getting an out-of-memory for level 5 with MCDRAM and level 6 with DRAM
 
 The following graphs display the runtime for different numbers of hpx threads ("-hpx:threads").
 
@@ -37,6 +36,8 @@ srun numactl -m 1 ./knl-build/octotiger-Release/octotiger \
 --hpx:print-bind --hpx:print-counter /threads{locality#*/total}/idle-rate \ 
 > results/${name}_N${SLURM_NNODES}_t${threads}_l${level}_m1 2>&1
 ```
+
+* These paramter with result in an out-of-memory error for level 5 with MCDRAM and level 6 with DRAM
 
 And for Dominic's problems:
 ```
