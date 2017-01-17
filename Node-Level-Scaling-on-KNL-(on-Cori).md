@@ -28,7 +28,7 @@ Console output to individual experiments can be found [here](https://github.com/
 
 ## Reproduce
 
-The following command was used for the runs:
+The following command was used for the moving stars runs:
 ```
 srun numactl -m 1 ./knl-build/octotiger-Release/octotiger \
 -Disableoutput -Problem=moving_star -Max_level=${level} \
@@ -36,4 +36,14 @@ srun numactl -m 1 ./knl-build/octotiger-Release/octotiger \
 --hpx:ini=hpx.stacks.small_size=0xC00000 -Ihpx.stacks.use_guard_pages=0 \
 --hpx:print-bind --hpx:print-counter /threads{locality#*/total}/idle-rate \ 
 > results/${name}_N${SLURM_NNODES}_t${threads}_l${level}_m1 2>&1
+```
+
+And for Dominic's problems:
+```
+srun numactl -m 1 ./knl-build/octotiger-Release/octotiger -Disableoutput -Problem=dwd \
+-Max_level=${level} -Xscale=4.0 -Eos=wd -Angcon=1 -Stopstep=0.01 \
+--hpx:threads=${threads} -Restart=restart${level}.chk \
+--hpx:ini=hpx.stacks.small_size=0xC0000 -Ihpx.stacks.use_guard_pages=0 \
+--hpx:print-bind --hpx:print-counter /threads{locality#*/total}/idle-rate \
+  > results/${name}_N${SLURM_NNODES}_t${threads}_l${level}_m1 2>&1
 ```
