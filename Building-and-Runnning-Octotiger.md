@@ -84,5 +84,7 @@ If the error message says something with insufficient resources, similar to this
 ```
 Then add the flag `-Ihpx.stacks.use_guard_pages=0`.
 
+On some machines this seems to lead to some performance degradation. See whether the function "pageblock_pfn_to_page" shows up in a profiler.
+
 ### Stack overflow
 If octotiger crashes with a segfault, it is possible that the stack space is too small. Increase the stack size by adding the parameter `--hpx:ini=hpx.stacks.small_size=0xC0000` (from C000 bytes).
