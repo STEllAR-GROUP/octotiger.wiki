@@ -14,13 +14,13 @@ As described on [the instructions for building HPX on Cori](https://github.com/S
 
 If APEX is enabled at configuration time, but not wanted at runtime, it can be disabled completely by setting the APEX_DISABLE environment variable to a non-zero value (the default is 0). For example:
 ```
-bash$ export APEX_DISABLE=1
-csh> setenv APEX_DISABLE 1
+bash:$ export APEX_DISABLE=1
+csh:% setenv APEX_DISABLE 1
 ```
 If OTF2 tracing is enabled, but profile/screen output isn't needed, you can reduce APEX overhead by setting the APEX_PROCESS_ASYNC_STATE environment variable to a zero value (the default is 1). For example:
 ```
-bash$ export APEX_PROCESS_ASYNC_STATE=0
-csh> setenv APEX_PROCESS_ASYNC_STATE 0
+bash:$ export APEX_PROCESS_ASYNC_STATE=0
+csh:% setenv APEX_PROCESS_ASYNC_STATE 0
 ```
 # Useful APEX features to enable
 coming soon...
