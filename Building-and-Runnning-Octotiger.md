@@ -88,3 +88,19 @@ On some machines this seems to lead to some performance degradation. See whether
 
 ### Stack overflow
 If octotiger crashes with a segfault, it is possible that the stack space is too small. Increase the stack size by adding the parameter `--hpx:ini=hpx.stacks.small_size=0xC0000` (from C000 bytes).
+
+# Enable integration with VTune
+
+HPX can be integrated with the Intel VTune Amplifier and Intel Inspector tools through the open ITTNotify interface exposed by those tools. This exposes the following information to the Intel tools:
+
+* Setting kernel thread names to be displayed in VTune
+* HPX-threads, HPX performance counters, and HPX Parcel send/receive events
+* HPX specific synchronization primitives
+* HPX memory allocation tracking
+
+This integration requires both, compile-time and run-time settings to be enabled. Add `-DHPX_WITH_ITTNOTIFY` and `-DAMPLIFIER_ROOT=<amplifier base directory>` to cmake at configuration time to compile in the functionality into the HPX core library. This can be done, even if no (runtime-) integration with the Intel tools is planned and will create no additional runtime overheads (unless you actually run using one of the Intel tools).
+
+Note however that you can't have both, integrating HPX with the Intel tools and with APEX at the same time. Only one of the integrations is possible for a particular build of HPX.
+
+In order to activate the integration with the Intel tools at runtime add the command line option `--hpx:ini=hpx.use_itt_notify=1`. 
+
