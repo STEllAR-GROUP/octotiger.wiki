@@ -3,8 +3,8 @@ On this page, we track the state of node-level scaling on KNL (on Cori).
 ## Current state
 * Drop in parallel efficiency even for only 2 threads
 * Scaling significantly better than with GRAV_PAR enabled
+* Graphs show some improvement compared to mid-January
 * Setup only uses single timestep, currently rerunning experiments with more timesteps
-* Will add grain-size control to critical interactions loop (David)
 
 The following graph shows the runtime for different numbers of hpx threads ("-hpx:threads").
 
@@ -16,7 +16,7 @@ This corresponds to the parallel efficiency displayed in the next graph.
 
 ![parallel efficieny](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/parallel_efficiency.png)
 
-Console output to individual experiments can be found [here](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/node-level-scaling-2017-01-23.tar).
+Console output to individual experiments can be found [here](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/node-level-scaling-latest.tar).
 
 ## Reproduce
 
