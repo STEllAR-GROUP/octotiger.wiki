@@ -100,7 +100,7 @@ HPX can be integrated with the Intel VTune Amplifier and Intel Inspector tools t
 
 This integration requires both, compile-time and run-time settings to be enabled. Add `-DHPX_WITH_ITTNOTIFY=On` and `-DAMPLIFIER_ROOT=<amplifier base directory>` to cmake at configuration time to compile in the functionality into the HPX core library. This can be done, even if no (runtime-) integration with the Intel tools is planned and will create no additional runtime overheads (unless you actually run using one of the Intel tools).
 
-Note however that you can't have both, integrating HPX with the Intel tools and with APEX at the same time. Only one of the integrations is possible for a particular build of HPX.
+Note however that you can't have both, integrating HPX with the Intel tools and with APEX at the same time. Only one of the integrations is possible for a particular build of HPX. That means that the options `-DHPX_WITH_ITTNOTIFY=On` and `-DHPX_WITH_APEX=On` are not compatible with each other.
 
 In order to activate the integration with the Intel tools at runtime add the command line option `--hpx:ini=hpx.use_itt_notify=1`. 
 
