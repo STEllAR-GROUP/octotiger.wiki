@@ -8,7 +8,7 @@ On this page, we track the state of node-level scaling on KNL (on Cori).
 
 The following graph shows the runtime for different numbers of hpx threads ("-hpx:threads").
 
-![total time ](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/total_time.png)
+![total time ](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/total_time.svg)
 
 * Level 9 doesn't fit into the MCDRAM
 
