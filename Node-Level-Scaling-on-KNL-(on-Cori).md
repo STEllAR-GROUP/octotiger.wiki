@@ -40,3 +40,4 @@ srun numactl -m 1 ./knl-build/octotiger-Release/octotiger \
 ```
 
 * These parameters will result in an out-of-memory error for level 5 with MCDRAM and level 6 with DRAM
+
