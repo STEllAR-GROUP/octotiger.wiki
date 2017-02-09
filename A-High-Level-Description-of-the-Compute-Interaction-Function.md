@@ -11,7 +11,7 @@
 * Basically, every scalar variable is simply replaced by a vector variable
 
 # What complicates things
-* The use of Einstein's sum notation (because I didn't know of it; not that complicated, see Wikipedia)
+* The use of Einstein's sum notation (because I didn't know about it; itself not that complicated, see Wikipedia)
 * The Kronecker Deltas in the gradient terms, as they lead to many different partial sum terms that are added only for some of the multi-index values
 
 # Partial sums for potential evaluation
