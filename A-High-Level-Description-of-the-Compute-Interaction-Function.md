@@ -1,5 +1,5 @@
 # What does it do?
-* It calculates the gravitational potential and the angular momentum correction for the gravitational potential
+* It prepares the calculation of the gravitational potential and the angular momentum correction for the gravitational potential. To that end, it all partial sums of formula (10). Because (10) has to be evaluated for every child of the current cell, it makes sense to precompute all terms that are independent from X (center of child cell). Therefore, this function basically computes the coefficients for the potential formula, which is then used in compute_exansion to calculate the actual potential.
 * The algorithm is different for monopole-monopole interactions compared to multipole-multipole interaction. This only covers the multipole-multipole interactions.
 * To calculate the potential, a multipole expansion is evaluated (which basically is a taylor series)
 * Because the potential calculation formula consists of many partial sums (written in a condensed way using Einstein's sum notation) that are repeated, Dominic's approach first calculates all repeated partial sums (in taylor.hpp)
