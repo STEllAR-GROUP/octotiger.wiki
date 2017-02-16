@@ -8,13 +8,13 @@ On this page, we track the state of node-level scaling on KNL (on Cori).
 
 The following graph shows the runtime for different numbers of hpx threads ("-hpx:threads").
 
-![total time ](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/total_time.png)
+![total time ](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/total-time-node-level-scaling-gnu-latest.png)
 
 * Level 9 doesn't fit into the MCDRAM
 
 This corresponds to the parallel efficiency displayed in the next graph.
 
-![parallel efficieny](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/parallel_efficiency.png)
+![parallel efficieny](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/parallel-efficiency-node-level-scaling-gnu-2017-02-16.png)
 
 Console output to individual experiments can be found [here](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/node-level-scaling-latest.tar).
 
