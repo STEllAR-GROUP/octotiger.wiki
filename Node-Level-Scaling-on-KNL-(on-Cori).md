@@ -1,11 +1,11 @@
 On this page, we track the state of node-level scaling on KNL (on Cori).
 
 ## Current state
-* Drop in parallel efficiency even for only 2 threads
-* Scaling significantly better than with GRAV_PAR enabled
-* Graphs show some improvement compared to mid-January
-* Setup only uses single timestep, currently rerunning experiments with more timesteps
-
+* Pretty good node-level scaling
+* Strong improvement compared to mid-January
+* Unexplained drops for some number of threads
+* Ceveat: Old results computed single timestep, new results are for 30 timesteps
+* Missing data in the graphs is due to not enough walltime in the job configuration
 The following graph shows the runtime for different numbers of hpx threads ("-hpx:threads").
 
 ![total time ](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/total-time-node-level-scaling-gnu-latest.png)
