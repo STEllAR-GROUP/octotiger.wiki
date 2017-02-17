@@ -1,3 +1,7 @@
+see attached pdf [here](https://github.com/STEllAR-GROUP/octotiger/wiki/octotigerCoeffs.pdf).
+
+The folowing text is somewhat outdated, but may still be useful:
+
 # What does it do?
 * It prepares the calculation of the gravitational potential and the angular momentum correction for the gravitational potential. To that end, it all partial sums of formula (10). Because (10) has to be evaluated for every child of the current cell, it makes sense to precompute all terms that are independent from X (center of child cell). Therefore, this function basically computes the coefficients for the potential formula, which is then used in compute_exansion to calculate the actual potential.
 * The algorithm is different for monopole-monopole interactions compared to multipole-multipole interaction. This only covers the multipole-multipole interactions.
