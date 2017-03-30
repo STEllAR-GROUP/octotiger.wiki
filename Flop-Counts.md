@@ -10,7 +10,7 @@ L3: \
    Transcendentals: 7397712 \
    Miscellaneous: 47023634 \
    == Total Application Flop: 27800132801 \
-137 nodes
+137 nodes \
 L4: \
    Additions: 12609446337 \
    Subtractions: 5430787284 \
@@ -19,7 +19,7 @@ L4: \
    Transcendentals: 42370808 \
    Miscellaneous: 80275210 \
    == Total Application Flop: 45001246411 \
-201 nodes
+201 nodes \
 L5: \
    Additions: 90181678871 \
    Subtractions: 39920549491 \
@@ -28,7 +28,7 @@ L5: \
    Transcendentals: 328524144 \
    Miscellaneous: 548005714 \
    == Total Application Flop: 323240653788 \
-1417 nodes
+1417 nodes \
 L6: \
    Additions: 206751588215 \
    Subtractions: 90033582948 \
@@ -37,7 +37,7 @@ L6: \
    Transcendentals: 2476591152 \
    Miscellaneous: 1217592674 \
    == Total Application Flop: 739696330153 \
-3081 nodes
+3081 nodes \
 L7: \
    Additions: 938436890338 \
    Subtractions: 404160898606 \
