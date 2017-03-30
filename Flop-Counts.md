@@ -1,5 +1,7 @@
 DWD scenario:
+```
 ./octotiger -Disableoutput -Problem=dwd -Max_level=7 -Xscale=36.0 -Eos=wd -Angcon=1 -Stopstep=30 --hpx:threads=1 -Restart=restart7.chk
+```
 
 Initialization:
    Additions: 47925249785
