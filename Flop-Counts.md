@@ -1,3 +1,25 @@
+DWD scenario:
+./octotiger -Disableoutput -Problem=dwd -Max_level=7 -Xscale=36.0 -Eos=wd -Angcon=1 -Stopstep=30 --hpx:threads=1 -Restart=restart7.chk
+
+Initialization:
+   Additions: 47925249785
+   Subtractions: 23661522844
+   Multiplications: 107163661200
+   Divisions: 1186114762
+   Transcendentals: 6563246
+   Miscellaneous: 311034950
+   == Total Step Flop: 180254146787
+
+For single step (multiply by steps and add initialization for full application flops!):
+measured flop for step 1:
+   Additions: 75961997758
+   Subtractions: 32610657233
+   Multiplications: 157851893186
+   Divisions: 2726133841
+   Transcendentals: 411897028
+   Miscellaneous: 474892912
+   == Total Step Flop: 270037471958
+
 Command to generate:
 ```
 ./octotiger -t1 -Disableoutput -Problem=moving_star -Max_level=${level} -Odt=0.3 -Stoptime=0.2 -Xscale=20.0 -Omega=0.1 -Stopstep=1
