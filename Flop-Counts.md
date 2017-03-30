@@ -10,7 +10,7 @@ Initialization: \
    Divisions: 1186114762 \
    Transcendentals: 6563246 \
    Miscellaneous: 311034950 \
-   == Total Step Flop: 180254146787 \
+   == Total Step Flop: 180254146787
 
 For single step (multiply by steps and add initialization for full application flops!): \
 measured flop for step 1: \
