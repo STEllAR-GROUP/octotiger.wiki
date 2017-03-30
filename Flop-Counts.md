@@ -12,7 +12,7 @@ Initialization: \
    Miscellaneous: 311034950 \
    == Total Step Flop: 180254146787
 
-For single step (multiply by steps and add initialization for full application flops!): \
+For single step: \
 measured flop for step 1: \
    Additions: 75961997758 \
    Subtractions: 32610657233 \
@@ -20,7 +20,9 @@ measured flop for step 1: \
    Divisions: 2726133841 \
    Transcendentals: 411897028 \
    Miscellaneous: 474892912 \
-   == Total Step Flop: 270037471958 \
+   == Total Step Flop: 270037471958
+
+Multiply by steps and add initialization for full application flops!
 
 Command to generate:
 ```
