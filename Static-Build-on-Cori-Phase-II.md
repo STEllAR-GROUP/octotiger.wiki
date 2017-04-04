@@ -1,4 +1,4 @@
-Here's what my config.sh script looks like:
+Here's what my config.sh script for HPX looks like:
 
 ```
 #! /bin/bash
@@ -54,6 +54,40 @@ ${CMAKE} -DCMAKE_TOOLCHAIN_FILE="${SOURCE}/cmake/toolchains/CrayKNLStatic.cmake"
          -DHPX_WITH_MALLOC="jemalloc"                                                  \
          -DCMAKE_INSTALL_PREFIX="${INSTALL}"                                           \
          -DHPX_CMAKE_LOGLEVEL="${LOGLEVEL}"                                            \
+         -Wdev ${SOURCE} 2>&1 | tee ${LOG}
+```
+
+And here's what it looks like for Octotiger:
+
+```
+#! /bin/bash
+#
+# Copyright (c) 2011-2012 Bryce Adelstein-Lelbach
+#
+# Distributed under the Boost Software License, Version 1.0. (See accompanying
+# file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
+
+if [ -f CMakeCache.txt ]; then
+  rm -rf CMakeCache.txt
+fi
+
+HPX=${HOME}/development/hpx/INSTALL_CORI_GCC_CRAY_AVX512_RELEASE_STATIC
+SOURCE=${PWD}/..
+INSTALL=${PWD}/../INSTALL_CORI_GCC_CRAY_AVX512_RELWITHDEBINFO_STATIC
+
+LOG=config_$(date "+%Y.%m.%d_%H.%M.%S").log
+LOGLEVEL="WARN"
+
+CMAKE=/usr/common/software/cmake/3.3.2/bin/cmake
+
+${CMAKE} -DCMAKE_TOOLCHAIN_FILE="${HPX}/lib/cmake/HPX/toolchains/CrayKNLStatic.cmake"           \
+         -DCMAKE_BUILD_TYPE=RelWithDebInfo                                                      \
+         -DCMAKE_PREFIX_PATH="${HPX}"                                                           \
+         -DHPX_WITH_MALLOC="jemalloc"                                                           \
+         -DSilo_LIBRARY="${HOME}/development/silo-4.10.2/INSTALL_CORI_RELEASE/lib/libsilo.a"    \
+         -DSilo_INCLUDE_DIR="${HOME}/development/silo-4.10.2/INSTALL_CORI_RELEASE/include"      \
+         -DCMAKE_INSTALL_PREFIX="${INSTALL}"                                                    \
+         -DHPX_CMAKE_LOGLEVEL="${LOGLEVEL}"                                                     \
          -Wdev ${SOURCE} 2>&1 | tee ${LOG}
 ```
 
