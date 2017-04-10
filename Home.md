@@ -1,6 +1,6 @@
 A list of available documents:
 
-* [[Building and Runnning Octotiger]]
+* [[Building and Running Octotiger]]
 * [[Optimization progress]]
 * [[Node Level Scaling on KNL (on Cori)]]
 * [[Node Level Scaling on Haswell]]
