@@ -1,0 +1,177 @@
+\NeedsTeXFormat{LaTeX2e}[1995/12/01]
+\ProvidesPackage{beamertheme_sgstalk}
+[2009/08/14 v0.2  beamer-Folien-Style fuer Lehrstuhl SGS]
+
+% Usage: \usepackage[option]{beamertheme_sgstalk}
+% With option one of 'conference', 'course', 'lecture', 'blank' for title slides
+
+\RequirePackage{helvet}
+
+\pgfdeclareimage[height=0.3cm]{stgtlogo}{figs/stgtlogo}
+
+% define some colors that are needed here
+\definecolor{tumblau}{RGB}{0,101,189} %ersatz fuer 'beamerstructure'
+\definecolor{tumorange}{RGB}{227,114,34}
+\definecolor{tumXred}{RGB}{229,52,24}
+\definecolor{darkred}{rgb}{0.5,0,0}
+\definecolor{tumblueII}{RGB}{0,82,147}
+
+% format itemize-environment
+\beamertemplatedotitem
+\setbeamerfont{itemize/enumerate subbody}{size=\normalsize} % no smaller textsize in nested items 
+
+% Default für \footmp
+% \def\footmp{\insertshortsubtitle}
+
+\mode<presentation>
+
+% Headline
+\setbeamertemplate{headline}[text line]
+{%
+  \vbox{%
+    \vskip8pt%
+    \tinyline{\color{tumblau}\insertshortinstitute \hfill \pgfuseimage{stgtlogo}}%
+    \vskip0.5pt%
+    \insertvrule{0.5pt}{tumblau}%
+    \vskip0.1pt%
+
+    % \vskip3pt%
+    % \beamerline{\insertsectionnavigationhorizontal{0.925\paperwidth}{}{} \hfill \pgfuseimage{stgtlogo}}%
+    % \vskip0.5pt%
+    % \insertvrule{0.5pt}{tumblau}%
+    % \vskip0.1pt%
+  }
+}
+
+% Footline
+\setbeamertemplate{footline}[text line]
+{%
+  \vbox{%
+    \insertvrule{0.5pt}{tumblau}%
+    \vskip1.5pt%
+    \setbox\beamer@logobox=\hbox{\lower1pt\hbox{\usebeamertemplate*{logo}}}%
+    \tinyline{\color{tumblau}\insertshortauthor: \insertshorttitle\hfill}%
+    \tinyline{\color{tumblau}\insertshortdate
+      % of \insertdocumentendpage
+      \hfill \hskip0.1cm\hbox{\dp\beamer@logobox=0pt\ht\beamer@logobox=0pt\box\beamer@logobox}
+      \color{tumblau}\insertframenumber\ 
+    }%
+    \vskip1pt%
+  }%
+
+}
+
+
+\userightsidebartemplate{0cm}{}
+
+\mode
+<all>
+
+% Logos
+\pgfdeclareimage[height=1.5cm]{titlelogo}{figs/sgs}
+\pgfdeclareimage[height=0.48cm]{sgslogo}{figs/sgs}
+\logo{\pgfuseimage{sgslogo}}
+
+\titlegraphic{\pgfuseimage{titlelogo}}
+
+% titlepage with title, author, ...
+\usetitlepagetemplate{
+  \vbox{}
+  \vfill
+  \vskip1em
+  \begin{centering}
+    \structure{\Large \inserttitle}\vskip2em\par
+    {\insertauthor\par}\vskip0.5em
+    {\small \insertdate \par}\par\vskip2.5em
+    \begin{center}
+      \inserttitlegraphic
+    \end{center}
+  \end{centering}
+  \vfill
+}
+
+
+\DeclareOption{sgs}%
+{
+  \pgfdeclareimage[height=5em]{titlelogo}{sgslogo}
+  \pgfdeclareimage[height=0.5cm]{sgslogo}{sgslogo}
+}
+
+\DeclareOption{conference}%
+{
+  \usetitlepagetemplate{
+    % \vspace*{\fill}
+    \vbox{}
+    % \vfill
+    \vskip4.5em
+    \begin{centering}
+      % \insertsubtitle
+      % \vskip1.5em\par
+      \structure{\Large \inserttitle}\vskip2em\par
+      {\insertauthor\par}\vskip0.5em
+      {\small\insertinstitute\par}\vskip0.5em
+      {\small \insertdate \par}\par\vskip1.5em
+      \begin{center}
+        \inserttitlegraphic
+      \end{center}
+    \end{centering}
+    \vfill
+  }
+}
+
+\DeclareOption{course}%
+{
+  \usetitlepagetemplate{
+    \vbox{}
+    \vfill
+    \vskip1em
+    \begin{centering}
+      \insertinstitute\\
+      \vskip1.5em\par
+      \structure{\Large \inserttitle}\vskip1em\par
+      {\large \insertsubtitle}\vskip1em\par
+      {\insertauthor\par}\vskip0.5em
+      {\small \insertdate \par}\par\vskip2em
+      \begin{center}
+        \inserttitlegraphic
+      \end{center}
+    \end{centering}
+    \vfill
+  }
+}
+
+\DeclareOption{lecture}%
+{
+  \usetitlepagetemplate{
+    \vbox{}
+    \vfill
+    \vskip1em
+    \begin{centering}
+      \structure{\Large \inserttitle}\vskip1em\par
+      {\large \insertsubtitle}\vskip1em\par
+      {\insertauthor\par}\vskip0.5em
+      {\small \insertdate \par}\par\vskip2em
+      \begin{center}
+        \inserttitlegraphic
+      \end{center}
+    \end{centering}
+    \vfill
+  }
+}
+
+\DeclareOption{blank}%
+{
+  \setbeamertemplate{headline}[text line]
+  {%
+  }
+  \setbeamertemplate{footline}[text line]
+  {%
+  }
+}
+
+
+\ProcessOptions
+
+
+
+

@@ -1,0 +1,545 @@
+\documentclass[presentation,mathserif,10pt,aspectratio=1610]{beamer}
+
+\usepackage{epigraph}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{caption}
+\usepackage{etex}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\usetikzlibrary{backgrounds}
+\usetikzlibrary{pgfplots.groupplots}
+
+\RequirePackage[english]{babel}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{setspace}
+\RequirePackage{amsmath}
+\RequirePackage{amsfonts}
+\RequirePackage{amssymb}
+% Für Bildeinbindung
+\RequirePackage{graphicx}
+\usepackage{color}
+\usepackage[binary-units=true]{siunitx}
+\DeclareSIUnit\flop{F}
+\DeclareSIUnit\cycle{cycle}
+\DeclareSIUnit\GFlops{GFlops}
+\usepackage[listings,theorems]{tcolorbox}
+
+\sisetup{%
+  mode = math,
+  per-mode=symbol,
+  detect-family,
+  detect-weight,  
+  exponent-product = \cdot,
+%  number-unit-separator=\text{\,},
+%  output-decimal-marker={\text{,}},
+  math-rm=\mathrm,
+  text-rm=\mathrm,
+}
+
+\usepackage[ruled,vlined]{algorithm2e}
+\newcommand{\pluseq}{\mathrel{+}=}
+
+\usepackage[conference]{beamertheme_sgstalk} % headline and footline 
+%% Fuer SimTech:
+% \usepackage[conference]{beamertheme_simtechtalk} % headline and footline 
+\usepackage{beamercolorscheme_sccs} % colorscheme
+\usepackage{beamerfontthemestructurebold} % bold headings
+
+\title{Octotiger Expansion Coefficients}
+\author{David Pfander}
+\date{}
+
+\DeclareMathOperator*{\essinf}{\operatorname{ess\,inf}}
+\DeclareMathOperator*{\esssup}{\operatorname{ess\,sup}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\sgn}{sgn}
+
+\definecolor{darkgray}{gray}{0.1}
+
+\lstdefinestyle{cpp}{
+  language=C++,
+  basicstyle=\small,
+  frame=tb,
+  xleftmargin=\parindent,
+  keywordstyle=\color{blue},
+  stringstyle=\color{red},
+  commentstyle=\color{green},
+  morecomment=[l][\color{magenta}]{\#},
+  framexleftmargin=5pt,
+  framexrightmargin=5pt,
+  framextopmargin=5pt,
+  framexbottommargin=5pt,
+  literate={~}{$\sim$}1
+}
+
+\lstdefinestyle{cppinline}{
+  language=C++,
+  % basicstyle=\normalsize,
+  basicstyle=\fontfamily{pcr}\selectfont\normalsize\color{darkgray},
+  frame=none,
+  xleftmargin=\parindent,
+  keywordstyle=\color{blue},
+  stringstyle=\color{red},
+  commentstyle=\color{green},
+  morecomment=[l][\color{magenta}]{\#},
+  backgroundcolor=\color{black},
+  literate={~}{$\sim$}1
+}
+
+\renewcommand\vec{\mathbf}
+\newcommand{\compinter}{\lstinline[style=cppinline]{compute_interactions}\ }
+\newcommand{\setbasis}[0]{\lstinline[style=cppinline]{set_basis}\ }
+\newcommand{\cppinline}[1]{\lstinline[style=cppinline]{#1}\ }
+
+\begin{document}
+
+\titlepage
+
+\begin{frame}
+  \frametitle{Agenda}
+  What those two functions do:
+  \begin{itemize}
+  \item \compinter
+  \item \setbasis
+  \end{itemize}
+
+  Implementation approach:
+  \begin{itemize}
+  \item Preliminary performance model
+  \item Vectorization
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{(Very) High-Level Perspective}
+  What do \compinter and \setbasis do?
+  \begin{itemize}
+  \item Part of the gravitational potential computation, effect of cell $B$ on cell $A$
+  \item Need function to approximate influence of $B$ in different locations in $A$
+    (mass centers of child nodes)
+  \item Approximation done via multipole expansion of gravity
+  \item \compinter and \setbasis compute the multipole expansion coefficients
+  \item Additionally, angular momentum correction is calculated
+  \end{itemize}
+  But:
+  \begin{itemize}
+  \item Actual potential not calculated or applied here!
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Parameters and Return Values}
+  Input:
+  \begin{itemize}
+  \item Center of masses of $A$ and $B$
+  \item Multipole moments of $A$ and $B$
+  \item (All particles with their masses?)
+  \end{itemize}
+  Output:
+  \begin{itemize}
+  \item Array with coefficients of expansion
+  \item 2 4th order multipole expansions
+  \item 2 3d angular correction vectors
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Towards Gravitational Potential Evaluation}
+
+  Potential without correction (in Einstein's sum convention):
+  \begin{align*}
+    \Phi_{B \rightarrow A}(\vec{X}) \approx \left(M_B + \frac{1}{2} M_{B_{ij}} D_{ij}\right) +  \left(M_BD_i + \frac{1}{2}M_{B_{jk}}D_{ijk}\right) x_i + \\
+    \notag \left( \frac{1}{2} M_B D_{ij} \right) x_i x_j + \left( \frac{1}{6} M_B D_{ijk} \right) x_i x_j x_k
+  \end{align*}
+  \begin{itemize}
+  \item $M_C$ monopole (sum of masses), $M_{C_{ij}}$ quadrupole moments (weighted sum of masses), constants for given cells
+  % \item $M_C := \sum_{p \in C} \textnormal{mass}(p)$, total mass in cell $C$
+  \item All $D$ constants; gradients of gravitational potential 
+  \item Everything except for $\vec{X}$ is constant
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{With the Sums Written Explicitly}
+
+  Without Einstein's sum convention:
+  \begin{align*}
+    \Phi_{B \rightarrow A}(\vec{X}) \approx \underbrace{\left(M_B + \sum_{i=1}^d\sum_{j=1}^d \frac{1}{2} M_{B_{ij}} D_{ij}\right)}_{1 \textnormal{ coefficient}} + \sum_{i=1}^d \underbrace{\left(M_BD_i + \sum_{j=1}^d\sum_{k=1}^d \frac{1}{2}M_{B_{jk}}D_{ijk}\right)}_{3\textnormal{ coefficients}} x_i + \\
+    \notag \sum_{i=1}^d\sum_{j=1}^d \underbrace{\left(\frac{1}{2}  M_B D_{ij}\right)}_{9 (6) \textnormal{ coefficients}} x_i x_j + \sum_{i=1}^d\sum_{j=1}^d\sum_{k=1}^d \underbrace{\left(\frac{1}{6} M_B D_{ijk}\right)}_{27 (10) \textnormal{ coefficients}} x_i x_j x_k
+  \end{align*}
+  \begin{itemize}
+  \item Some coefficients are the same, e.g. $i=0,j=1$ same as $i=1,j=0$ (symmetry)
+  \item Leads to additional array with multiplicities of terms
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Computing the Gradients of the Gravitational Potential}
+  Gradients of gravitational potential, $\vec{X}, \vec{Y}$ center of masses, $\vec{R} := \vec{X} - \vec{Y}$ and $d := ||\vec{R}||_2$
+  \begin{align*}
+    -\nabla^n\frac{1}{d} := D^{(n)}.
+  \end{align*}
+  It follows
+  \begin{align*}
+    D^{(0)} & := - \frac{1}{d},\quad
+    D_i^{(1)} := \frac{R_i}{d^3},\quad
+    D_{ij}^{(2)} := -\frac{3R_iR_j - \delta_{ij}d^2}{d^5}, \\
+    D_{ijk}^{(3)} & := \frac{15R_iR_jR_k - 3(\delta_{ij}R_k + \delta_{jk}R_i + \delta_{ki}R_j)d^2}{d^7}.
+  \end{align*}
+  \begin{itemize}
+  \item Omitted $D^{(4)}$, very long
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Calculating $D^{(0)}$, \dots, $D^{(4)}$}
+  \begin{align*}
+    D^{(0)} & := - \frac{1}{d},\quad
+    D_i^{(1)} := \frac{R_i}{d^3},\quad
+    D_{ij}^{(2)} := -\frac{3R_iR_j - \delta_{ij}d^2}{d^5}, \\
+    D_{ijk}^{(3)} & := \frac{15R_iR_jR_k - 3(\delta_{ij}R_k + \delta_{jk}R_i + \delta_{ki}R_j)d^2}{d^7}
+  \end{align*}
+  \begin{itemize}
+  \item Again using symmetry to store unique $D$ entries, implemented via coefficient maps:
+    \begin{align*}
+      \textnormal{Map}_{D^{(2)}} =
+      \begin{pmatrix}
+        0 & 1 & 2 \\
+        1 & 3 & 4 \\
+        2 & 4 & 5
+      \end{pmatrix}
+    \end{align*}
+  \item Kronecker $\delta_{ij}$ complicates computation
+  \item Branch-free, vectorization by replacing the types
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Analysis of the Calculation of $D^{(0)}$, \dots, $D^{(4)}$}
+  Floating-point operations based on Dominic's no-duplicate approach:
+  \begin{itemize}
+  \item $6 \textnormal{ (for }\frac{1}{d^2}\textnormal{,one DIV) }$
+  \item $2 + 2 + 2 + 2 = 8 \textnormal{ (precomputation, one SQRT)}$
+  \item $D^{(0)}$ is part of precomputation
+  \item $D^{(1)} \rightarrow 3$
+  \item $D^{(2)} \rightarrow 3 + \underbrace{3}_{\textnormal{Delta loop}} = 6$
+  \item $D^{(3)} \rightarrow 3 + 6 + 10 + \underbrace{2 \cdot 3 + 3 \cdot 6}_{\textnormal{Delta loop}} = 19 + 26 = 45$
+  \item $D^{(4)} \rightarrow 4 \cdot 3 + 5 \cdot 6 + 5 \cdot 10 = 12 + 30 + 50 = 92$
+  \end{itemize}
+  Overall $14 + 92 + 45 + 6 = 157$ Flops
+\end{frame}
+
+\begin{frame}
+  \frametitle{Potential Coefficient Calculation}
+  Floating-point operations based on Dominic's no-duplicate approach:
+  \begin{itemize}
+  \item Includes angular momentum correction; in the order of the loops
+  \item $3$ (distance)
+  \item $2$
+  \item $6 \cdot 6 = 36$ (1 DIV)
+  \item $10 \cdot 6 = 60$ (1 DIV)
+  \item $3 \cdot 3 + 3 \cdot 6 \cdot 6 = 9 = 108$
+  \item $3 \cdot 10 \cdot 6 = 180$
+  \item $6 \cdot 2 + 6 \cdot 3 \cdot 4 = 84$
+  \item $10 \cdot 3 = 30$
+  \item $10 \cdot 4 = 40$ (n0/n1, angular momentum, not vectorized)
+    
+  % \item $x_ix_jx_k$ term $ \rightarrow 2 \cdot 6 + 4 \cdot 18$
+  \end{itemize}
+  Overall $538$ Flops
+\end{frame}
+
+\begin{frame}
+  \frametitle{Required Memory}
+  \begin{itemize}
+  \item Some stack variables, e.g. 5th order taylor (40 doubles) for gradients
+  \item $2\cdot$ 4th order taylor (20 doubles each) for moments, memory-read
+  \item $2\cdot$ 4th order taylor term (10 doubles each) for angular momentum, memory-read
+  \item $2\cdot 3$d vector for X, Y, memory-read
+  \item $2\cdot$ 4th order taylor (20 doubles each) for potential of both interacting cells (return value), memory-write
+  \item $2\cdot 3$d vectors (6 doubles) for force correction, memory-write
+  \end{itemize}
+  Stack $40 \cdot 8B = 320B$ \\
+  Read $(2 \cdot 20 + 2 \cdot 10 + 2 \cdot 3) \cdot 8B = 528B$ \\
+  Read-Write $(2 \cdot 20 + 2 \cdot 3) \cdot 8B = 368B$
+\end{frame}
+
+\begin{frame}
+  \frametitle{Some Assumptions and Some Facts}
+  \begin{itemize}
+  \item Stack variables are likely cached in L1, no short-lived heap variables
+  \item Input arrays are read once per interaction
+  \item Output arrays have one read-write access per interaction
+  \item 512 multipole interact (seems to be constant)
+  \item 60780 multipole interactions (seems to be constant, very few exceptions)
+  \end{itemize}
+  $\rightarrow 512 \cdot (528B + 368B) = 458752B = 0.44MB$ \\
+   (stack variables are per thread, irrelevant) \\
+  $\rightarrow$ All data for one \cppinline{compute_interactions} call can be cached in L2
+\end{frame}
+
+\begin{frame}
+  \frametitle{Are we Main Memory Bound?}
+  Machine balance of relevant hardware:
+  \begin{itemize}
+  \item A Cori KNL node requires $\frac{3TF}{490GB/s} \rightarrow 6.3\frac{F}{B}$ (MCDRAM only: $\frac{3TF}{400GB/s} \rightarrow 7.7\frac{F}{B}$, DRAM only: $\frac{3TF}{90GB/s} \rightarrow 34.1\frac{F}{B}$)
+  \item A Cori HSW node requires $\frac{1.2TF}{136.5GB/s} \rightarrow 8.8\frac{F}{B}$
+  \end{itemize}
+  For whole call to \cppinline{compute_interactions}:
+  \begin{align*}
+  695F \cdot 60780 &= 42242100F \\
+  (528B + 368B) \cdot 512 &= 458752B \\
+  \rightarrow \frac{42242100F}{458752B} &= 92.1\frac{F}{B}
+  \end{align*}
+
+  $\rightarrow$ compute bound, if enough L2 bandwidth \\
+  $\rightarrow$ DRAM or HBM2 should not make a difference
+  % \begin{itemize}
+  % \item Somewhat consistent, as gather/scatter are hotspots
+  % \item Consistent with Dominic's reported 2x speedup when switching from scalar to AVX
+  % \item (KNL has 256bit AVX2 machine balance of $2.7\frac{F}{B}$)
+  % \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Is a Single Iteration L2 Bound?}
+  Can load up to 64B per core per cycle on HSW and KNL:
+  \begin{itemize}
+  \item L2 balance on 68-core KNL node is $\frac{3TF}{(68/2) \cdot 1.4 GHz \cdot 64B} = \frac{3TF}{3TB/s} = 1.0\frac{F}{B}$ \\
+    (L2 shared between 2 cores, 64B read per cycle)
+    
+  \item L2 balance on 32-core HSW node is $\frac{1.2TF}{32 \cdot 2.3 GHz \cdot 64B} = \frac{3TF}{4.7TB/s} = 0.64\frac{F}{B}$
+  \end{itemize}
+  Naively for single interaction:
+  \begin{align*}
+    \frac{695F}{528B + 368B} &= 0.78\frac{F}{B}
+  \end{align*}
+  More realistically:
+  \begin{itemize}
+  \item Due to the vectorization approach, most of the time same multipole interacts with different other multipoles
+  \item Therefore, one multipole is cached in L1, and consequentially
+    \begin{align*}
+      \frac{8 \cdot 695F}{264B + 8 \cdot 264B + 184B + 8 \cdot 184B} = \frac{5560F}{4032} &= 1.38\frac{F}{B}
+  \end{align*}
+  \end{itemize}
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Some conclusions}
+  \begin{itemize}
+  \item Can stream iteration from L2 on KNL \\
+    $\rightarrow$ Compute bound on KNL!
+  \item Working set ($\approx 0.44MB$) fits into KNL L2 (1MB for 2 cores), but not into HSW L2 (256KB), L3 might help on HSW
+  \item Current scalar to vector instruction ratio $\approx 60:40$ (measured on HSW with Intel Advisor) \\
+    $\rightarrow$ Leads to naive peak performance bound of $40\% \rightarrow 1.2TF$ \\
+    (Without memory and pipeline latencies, \dots)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Implementation Properties}
+  \begin{itemize}
+  \item Vectorization is straightforward, no branches (replace type by vector type)
+  \item Vectorization improves cache-line utilization (vector size == cache line size) \\
+  \item Vector elements will most often compute interactions between the first multipole and some other multipole (they some input and output vectors) \\
+    $\rightarrow$ Many L1 hits, good cache efficiency
+  \item Relatively high ILP (potential calculated for both interacting multipoles)
+  \item Lots of scalar operations and MOVs mixed in (bad for KNL)
+  \item Example: Expensive indirect loads $D^{(4)}$ map for single element access \\
+    \begin{align*}
+          A(a, a, b, b) \rightarrow A[\textnormal{map4}[a][a][b][b]]
+    \end{align*}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Guideline for Improvements on KNL}
+  Instruction mix requirements:
+  \begin{itemize}
+  \item KNL can only sustain two instructions per cycle (HSW can do 4)
+  \item KNL has two FP vector pipes
+  \item Every scalar instruction removes one vectorized FP instruction and thereby directly reduces peak performance
+  \item Long chains of AVX512 instructions are needed
+  \item (But AVX512 MOVs are bad as well)
+  \end{itemize}
+  Other:
+  \begin{itemize}
+  \item Break up dependency chains for better pipeline utilization
+  \item Hyperthreads should decrease performance, due to increased L2 pressure
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{General Questions and Further Challenges}
+  Can we somehow get rid of storing the expansion as arrays?
+  \begin{itemize}
+  \item Probably not (according to Dominic)
+  \item Needed to calculate the child expansions
+  \item Actual evaluation at the leaf level
+  \end{itemize}
+
+  Could we integrate the moments calculation as part of the interactions?
+  \begin{itemize}
+  \item Likely propagated as part of the upward tree traversal
+  \item If true, for $O(n)$ FMM impossible
+  \end{itemize}
+
+  Further Challenges:
+  \begin{itemize}
+  \item Everything tightly coupled, changing the data structures requires major refactoring
+  \item Refactoring requires a better understanding of other parts of octotiger
+  \end{itemize}
+\end{frame}
+
+% \begin{frame}
+%   \frametitle{Optimization Ideas}
+%     % \item Indirect indexing via maps is expensive
+%   % \item Non-sequential accesses (improved by vectorization)
+% \end{frame}
+
+% \begin{frame}
+%   \frametitle{Algorithm}
+%     \begin{minipage}[H]{1\textwidth}
+%       \begin{center}        
+%         \begin{algorithm}[H]
+%           \SetKwInOut{Input}{input}\SetKwInOut{Output}{output}
+%           \Input{Center of masses $\vec{X}, \vec{Y}$, $M_A$, $M_B$, $M_{A_{ij}}$, $M_{B_{ij}}$}
+%           \Output{Array of coeffcients}
+%           Calculate $D^{(0)}$, \dots, $D^{(4)}$\;
+%           Use $D^{(0)}$, \dots, $D^{(4)}$ to calculate coefficients of $\Phi_{B \rightarrow A}(\vec{X})$\;
+%           Calculate angular momentum correction\;
+%           \caption{Calculation of potential coefficients.}
+%         \end{algorithm}
+%       \end{center}
+%     \end{minipage}  
+%   % \begin{itemize}
+%   % \item Calculate $M_A$, $M_B$, $M_{A_{ij}}$, $M_{B_{ij}}$
+%   % \item Calculate $D^{(0)}$, \dots, $D^{(4)}$
+%   % \item Calculate the 20 final potential coefficients
+%   % \item (Calculate angular momentum correction)
+%   % \end{itemize}
+% \end{frame}
+
+\begin{frame}
+  \frametitle{Flops and Bytes of  Boundary Multipole Multipole}
+
+  Flops for single interaction (ordered as in the function):
+  \begin{itemize}
+  \item $10 \cdot 2 + 1 = 21$
+  \item $3 \cdot 1 = 3$
+  \item $157$ (set\_basis call)
+  \item $6 \cdot 4 = 24$
+  \item $10 \cdot 4 = 40$
+  \item $3 \cdot (6 \cdot 4 + 1) = 75$
+  \item $3 \cdot 10 \cdot 4 = 120$
+  \item $6 \cdot (3 \cdot 2 + 1) = 42$
+  \item $10 \cdot 1 = 10$
+  \item $20 + 3 \cdot 1 = 4$
+  \end{itemize}
+  Total: 501 Flop
+\end{frame}
+
+\begin{frame}
+  \frametitle{Cont.}
+  Bytes for single interaction :
+  \begin{itemize}
+  \item Read: $(20 + 3) \cdot 8B = 184B$ (load\_multipole, per loop, min 8 reuses)
+  \item Read: $(10 + 3) \cdot 8B = 104B$ (second multipole, per iteration, reuse unclear)
+  \item Read-Write: $2 \cdot (20 + 3) \cdot 8B = 368B$ (potential and correction, per loop)
+  \end{itemize}
+  (Empirically) at least 8 reusages for first multipole and result:
+  \begin{align*}
+    \frac{184B}{8} + 104B + \frac{368B}{8} = 173B \rightarrow \frac{501F}{173B} = 2.9F/B
+  \end{align*}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Flops and Bytes of  Boundary Multipole Monopole}
+
+  Flops for single interaction (ordered as in the function):
+  \begin{itemize}
+  \item $3 \cdot 1$
+  \item $157$ (set\_basis call)
+  \item $1 + 6 \cdot 4 + 10 \cdot 4$
+  \item $3 * (6 * 4 + 1)$
+  \item $3 * 10 * 4$
+  \item $4 * 1 + 3 * 1$
+  \end{itemize}
+  Total: 427 Flop
+\end{frame}
+
+\begin{frame}
+  \frametitle{Cont.}
+  Bytes for single interaction :
+  \begin{itemize}
+  \item Read: $(20 + 3) \cdot 8B = 184B$ (load\_multipole, per loop, min 8 reuses)
+  \item Read: $3 \cdot 8B = 24B$ (monopole, per iteration, reuse unclear)
+  \item Read-Write: $2 \cdot (3 + 3) \cdot 8B = 96B$ (potential and correction)
+  \end{itemize}
+  (Empirically) at least 8 reusages for first multipole and result:
+  \begin{align*}
+    \frac{184B}{8} + 24B + 96B = 143B \rightarrow \frac{427F}{143B} = 3.0F/B
+  \end{align*}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Flops and Bytes of  Boundary Monopole Multipole}
+
+  Flops for single interaction (ordered as in the function):
+  \begin{itemize}
+  \item $1 + 10 \cdot 2 + 3 \cdot 1$
+  \item $157$ (set\_basis call)
+  \item $1 + 10 \cdot 1 + 10 \cdot 1$
+  \item $3 \cdot 10 \cdot 3$
+  \item $20 + 3$
+  \end{itemize}
+  Total: 315 Flop
+\end{frame}
+
+\begin{frame}
+  \frametitle{Cont.}
+  Bytes for single interaction :
+  \begin{itemize}
+  \item Read: $(20 + 3) \cdot 8B = 184B$ (load\_multipole, per loop, min 8 reuses)
+  \item Read: $(3 + 1 + 10) \cdot 8B = 112B$ (monopole, per iteration, reuse unclear)
+  \item Read-Write: $2 \cdot (10 + 3) \cdot 8B = 208B$ (potential and correction, per loop)
+  \end{itemize}
+  (Empirically) at least 8 reusages for first multipole and result:
+  \begin{align*}
+    \frac{184B}{8} + 112B + 208B = 343B \rightarrow \frac{315F}{343B} = 0.9F/B
+  \end{align*}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Flops and Bytes of  Boundary Monopole Monopole}
+
+  Flops for single interaction (ordered as in the function):
+  \begin{itemize}
+  \item $4 + 4$
+  \end{itemize}
+  Total: 8 Flop
+\end{frame}
+
+\begin{frame}
+  \frametitle{Cont.}
+  Bytes for single interaction :
+  \begin{itemize}
+  \item Read: $4 \cdot 8B = 24B$ (load\_multipole, per loop, min 8 reuses)
+  \item Read: $4 \cdot 8B = 24B$ (monopole, per iteration, reuse unclear)
+  \item Read-Write: $2 \cdot 4 \cdot 8B = 48B$ (potential and correction, per loop)
+  \end{itemize}
+  (Empirically) at least 8 reusages for first multipole and result:
+  \begin{align*}
+    \frac{24B}{8} + 24B + 48B = 75B \rightarrow \frac{8F}{75B} = 0.1F/B
+  \end{align*}
+\end{frame}
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: t
+%%% End:
