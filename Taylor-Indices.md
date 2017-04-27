@@ -3,19 +3,21 @@
  and `taylor_consts::map4` are set up in a way, such that using them in loops
  which are structured as
 
-    taylor<5, T> x;
-    x() = ...
-    for (int a = 0; a != NDIM; ++a) {
-        x(a) = ...;
-        for (int b = a; b != NDIM; ++b) {
-            x(a, b) = ...;
-            for (int c = b; c != NDIM; ++c) {
-                x(a, b, c) = ...;
-                for (int d = c; d != NDIM; ++d) {
-                    x(a, b, c, d) = ...;
-            }
+```c++
+taylor<5, T> x;
+x() = ...
+for (int a = 0; a != NDIM; ++a) {
+    x(a) = ...;
+    for (int b = a; b != NDIM; ++b) {
+        x(a, b) = ...;
+        for (int c = b; c != NDIM; ++c) {
+            x(a, b, c) = ...;
+            for (int d = c; d != NDIM; ++d) {
+                x(a, b, c, d) = ...;
         }
     }
+}
+```
 
  the expressions `x(a)`, `x(a, b)`, `x(a, b, c)`, and `x(a, b, c, d)` evaluate to monotonically increasing indicies into the one dimensional array representing
  the storage inside `x.data`:
@@ -91,84 +93,98 @@ Three-dimensional indicies:
 
 The flipside of all of this is that now we can convert any loops which are structured as shown above:
 
-    taylor<5, T> x;
-    x() = ...
-    for (int a = 0; a != NDIM; ++a) {
-        x(a) = ...;
-        for (int b = a; b != NDIM; ++b) {
-            x(a, b) = ...;
-            for (int c = b; c != NDIM; ++c) {
-                x(a, b, c) = ...;
-                for (int d = c; d != NDIM; ++d) {
-                    x(a, b, c, d) = ...;
-            }
+```c++
+taylor<5, T> x;
+x() = ...
+for (int a = 0; a != NDIM; ++a) {
+    x(a) = ...;
+    for (int b = a; b != NDIM; ++b) {
+        x(a, b) = ...;
+        for (int c = b; c != NDIM; ++c) {
+            x(a, b, c) = ...;
+            for (int d = c; d != NDIM; ++d) {
+                x(a, b, c, d) = ...;
         }
     }
+}
+```
 
 into a equivalent set of loops structured as:
 
-    for (integer i = taylor_sizes[0]; i != taylor_sizes[1]; ++i) {
-        x[i] = ...;
-    }
-    for (integer i = taylor_sizes[1]; i != taylor_sizes[2]; ++i) {
-        x[i] = ...;
-    }
-    for (integer i = taylor_sizes[2]; i != taylor_sizes[3]; ++i) {
-        x[i] = ...;
-    }
-    for (integer i = taylor_sizes[3]; i != taylor_sizes[4]; ++i) {
-        x[i] = ...;
-    }
+```c++
+for (integer i = taylor_sizes[0]; i != taylor_sizes[1]; ++i) {
+    x[i] = ...;
+}
+for (integer i = taylor_sizes[1]; i != taylor_sizes[2]; ++i) {
+    x[i] = ...;
+}
+for (integer i = taylor_sizes[2]; i != taylor_sizes[3]; ++i) {
+    x[i] = ...;
+}
+for (integer i = taylor_sizes[3]; i != taylor_sizes[4]; ++i) {
+    x[i] = ...;
+}
+```
 
 Note that the `taylor<>::operator[]()` directly accesses the underlying one-dimensional data store encapsulated by this type.
 
 Additionally we now can convert any more complex index-based referral into a simpler one, for instance:
 
-    taylor<4, T> XX;
-    std::array<T, NDIM> X;
-    for (integer a = 0; a != NDIM; a++) {
-        XX(a) = X[a];
-        for (integer b = a; b != NDIM; b++) {
-            XX(a, b) = X[a] * X[b];
-            for (integer c = b; c != NDIM; c++) {
-                XX(a, b, c) = X[a] * X[b] * X[c];
-            }
+```c++
+taylor<4, T> XX;
+std::array<T, NDIM> X;
+for (integer a = 0; a != NDIM; a++) {
+    XX(a) = X[a];
+    for (integer b = a; b != NDIM; b++) {
+        XX(a, b) = X[a] * X[b];
+        for (integer c = b; c != NDIM; c++) {
+            XX(a, b, c) = X[a] * X[b] * X[c];
         }
     }
+}
+```
 
 into:
 
-    taylor<4, T> XX;
-    std::array<T, NDIM> X;
-    for (integer i = taylor_sizes[0]; i != taylor_sizes[1]; ++i) {
-        XX[to_a(i)] = X[to_a(i)-1];
-    }
-    for (integer i = taylor_sizes[1]; i != taylor_sizes[2]; ++i) {
-        XX[to_ab(i)] = X[to_a(i) - 1] * X[to_b(i) - 1];
-    }
-    for (integer i = taylor_sizes[2]; i != taylor_sizes[3]; ++i) {
-        XX[to_abc(i)] = X[to_a(i) - 1] * X[to_b(i) - 1] * X[to_c(i) - 1];
-    }
+```c++
+taylor<4, T> XX;
+std::array<T, NDIM> X;
+for (integer i = taylor_sizes[0]; i != taylor_sizes[1]; ++i) {
+    XX[to_a(i)] = X[to_a(i)-1];
+}
+for (integer i = taylor_sizes[1]; i != taylor_sizes[2]; ++i) {
+    XX[to_ab(i)] = X[to_a(i) - 1] * X[to_b(i) - 1];
+}
+for (integer i = taylor_sizes[2]; i != taylor_sizes[3]; ++i) {
+    XX[to_abc(i)] = X[to_a(i) - 1] * X[to_b(i) - 1] * X[to_c(i) - 1];
+}
+```
 
 where the index manipulation functions `to_a`, `to_a_base`, etc. are accessing pre-calculated index-mapping tables to retrieve the proper index into the underlying one-dimensional data store.
 
 The array `taylor_sizes` is defined as follows:
 
-    constexpr integer taylor_sizes[] = { 1, 4, 10, 20, 35 };
+```c++
+constexpr integer taylor_sizes[] = { 1, 4, 10, 20, 35 };
+```
 
 ##### One dimensional iteration
 
 This:
 
-    for (integer a = 0; a != NDIM; a++) {
-        XX(a) = X[a];
-    }
+```c++
+for (integer a = 0; a != NDIM; a++) {
+    XX(a) = X[a];
+}
+```
 
 should be equivalent to:
 
-    for (integer i = taylor_sizes[0]; i != taylor_sizes[1]; ++i) {
-        XX[to_a(i)] = X[to_a(i) - 1];
-    }
+```c++
+for (integer i = taylor_sizes[0]; i != taylor_sizes[1]; ++i) {
+    XX[to_a(i)] = X[to_a(i) - 1];
+}
+```
 
 |  i  | to_a |
 |-----|------|
@@ -181,21 +197,25 @@ should be equivalent to:
 
 This:
 
-    for (integer a = 0; a != NDIM; a++) {
-        XX(a) = X[a];
-        for (integer b = a; b != NDIM; b++) {
-            XX(a, b) = X[a] * X[b];
-        }
+```c++
+for (integer a = 0; a != NDIM; a++) {
+    XX(a) = X[a];
+    for (integer b = a; b != NDIM; b++) {
+        XX(a, b) = X[a] * X[b];
     }
+}
+```
 
 should be equivalent to:
 
-    for (integer i = taylor_sizes[0]; i != taylor_sizes[1]; ++i) {
-        XX[to_a(i)] = X[to_a(i) - 1];
-    }
-    for (integer i = taylor_sizes[1]; i != taylor_sizes[2]; ++i) {
-        XX[to_ab(i)] = X[to_a(i) - 1] * X[to_b(i) - 1];
-    }
+```c++
+for (integer i = taylor_sizes[0]; i != taylor_sizes[1]; ++i) {
+    XX[to_a(i)] = X[to_a(i) - 1];
+}
+for (integer i = taylor_sizes[1]; i != taylor_sizes[2]; ++i) {
+    XX[to_ab(i)] = X[to_a(i) - 1] * X[to_b(i) - 1];
+}
+```
 
 |  i  | to_a | to_b | to_ab |
 |-----|------|------|-------|
@@ -215,27 +235,31 @@ should be equivalent to:
 
 This:
 
-    for (integer a = 0; a != NDIM; a++) {
-        XX(a) = X[a];
-        for (integer b = a; b != NDIM; b++) {
-            XX(a, b) = X[a] * X[b];
-            for (integer c = b; c != NDIM; c++) {
-                XX(a, b, c) = X[a] * X[b] * X[c];
-            }
+```c++
+for (integer a = 0; a != NDIM; a++) {
+    XX(a) = X[a];
+    for (integer b = a; b != NDIM; b++) {
+        XX(a, b) = X[a] * X[b];
+        for (integer c = b; c != NDIM; c++) {
+            XX(a, b, c) = X[a] * X[b] * X[c];
         }
     }
+}
+```
 
 should be equivalent to:
 
-    for (integer i = taylor_sizes[0]; i != taylor_sizes[1]; ++i) {
-        XX[to_a(i)] = X[to_a(i) - 1];
-    }
-    for (integer i = taylor_sizes[1]; i != taylor_sizes[2]; ++i) {
-        XX[to_ab(i)] = X[to_a(i) - 1] * X[to_b(i) - 1];
-    }
-    for (integer i = taylor_sizes[2]; i != taylor_sizes[3]; ++i) {
-        XX[to_abc(i)] = X[to_a(i) - 1] * X[to_b(i) - 1] * X[to_c(i) - 1];
-    }
+```c++
+for (integer i = taylor_sizes[0]; i != taylor_sizes[1]; ++i) {
+    XX[to_a(i)] = X[to_a(i) - 1];
+}
+for (integer i = taylor_sizes[1]; i != taylor_sizes[2]; ++i) {
+    XX[to_ab(i)] = X[to_a(i) - 1] * X[to_b(i) - 1];
+}
+for (integer i = taylor_sizes[2]; i != taylor_sizes[3]; ++i) {
+    XX[to_abc(i)] = X[to_a(i) - 1] * X[to_b(i) - 1] * X[to_c(i) - 1];
+}
+```
 
 |   i  | to_a |   | to_b | to_ab |   | to_c | to_abc |
 |------|------|---|------|-------|---|------|--------|
@@ -264,5 +288,6 @@ should be equivalent to:
 
 General note: with the index mapping as described by the tables above the following is true:
 
-    A(a, b, c) === A(to_a(i), to_b(i), to_c(i)) === A[to_abc(i)]
-
+```c++
+A(a, b, c) === A(to_a(i), to_b(i), to_c(i)) === A[to_abc(i)]
+```
