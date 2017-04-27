@@ -33,12 +33,12 @@ Running Octotiger with REAL SCIENCE RESULTS
 >
 > (There is about a ~2.7 increase in workload with each step)
 >
-> I have uploaded the restart files to google drive here (also saved in `/project/projectdirs/xpress/hpx-lsu-cori-II/restart-files`): `https://drive.google.com/drive/folders/0B\_Hf1bEwvJEkS21VMzBSdUg1S0k?usp=sharing`
+> I have uploaded the restart files to google drive here (also saved in `/project/projectdirs/xpress/hpx-lsu-cori-II/restart-files`): `https://drive.google.com/drive/folders/0B_Hf1bEwvJEkS21VMzBSdUg1S0k?usp=sharing`
 >
 > The command line to start from these files are are
 >
 > ``` bash
-> ./octotiger --hpx:threads 20 -Problem=dwd -Max\_level=*L**E**V**E**L* − *X**s**c**a**l**e* = 4.0 − *E**o**s* = *w**d* − *A**n**g**c**o**n* = 1 − *R**e**s**t**a**r**t* = *r**e**s**t**a**r**t*LEVEL.chk -Stoptime=0.01
+> ./octotiger --hpx:threads 20 -Problem=dwd -Max_level=*L**E**V**E**L* − *X**s**c**a**l**e* = 4.0 − *E**o**s* = *w**d* − *A**n**g**c**o**n* = 1 − *R**e**s**t**a**r**t* = *r**e**s**t**a**r**t*LEVEL.chk -Stoptime=0.01
 > ```
 >
 > where `$LEVEL` is 7, 8, or 9. Make sure to use the latest octotiger, a couple of the command line options above require the latest version.
