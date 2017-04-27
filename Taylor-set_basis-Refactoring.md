@@ -30,7 +30,7 @@ A[18] = A[18] + X[1] * d2;
 At first glance, it looks like these operations could easily be abstracted into
 a loop. However, note that:
 
-* A[14] and A[16] are skipped over.
+* `A[14]` and `A[16]` are skipped over.
 * The index into X changes from iteration to iteration, and does so in a fashion
   that will not be easy for hardware prefetching to follow.
 
