@@ -23,13 +23,13 @@ Instead of building octotiger with all dependencies, you can also use the built 
 Running Octotiger with REAL SCIENCE RESULTS
 -------------------------------------------
 
-(from an email by [@dmarce1](/dmarce1)):
+(from an email by \[@dmarce1\](/dmarce1)):
 
 > For test scaling runs, I have created three startup files of the same initial problem at three different maximum levels of refinement. (The problem setup is a q=0.20 double white dwarf system in near equilibrium)
 >
-> 1. 7 level run with 1513 subgrids
-> 2. 8 level run with 4297 subgrids
-> 3. 9 level run with 11241 subgrids.
+> 1.  7 level run with 1513 subgrids
+> 2.  8 level run with 4297 subgrids
+> 3.  9 level run with 11241 subgrids.
 >
 > (There is about a ~2.7 increase in workload with each step)
 >
@@ -37,7 +37,7 @@ Running Octotiger with REAL SCIENCE RESULTS
 >
 > The command line to start from these files are are
 >
-> ```bash
+> ``` bash
 > ./octotiger --hpx:threads 20 -Problem=dwd -Max\_level=*L**E**V**E**L* − *X**s**c**a**l**e* = 4.0 − *E**o**s* = *w**d* − *A**n**g**c**o**n* = 1 − *R**e**s**t**a**r**t* = *r**e**s**t**a**r**t*LEVEL.chk -Stoptime=0.01
 > ```
 >
