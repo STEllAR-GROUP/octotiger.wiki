@@ -48,7 +48,7 @@ Running Octotiger with REAL SCIENCE RESULTS
 ### Additional large files
 
 1.  [level 10? with ~50,000 subgrids - Google Drive](https://drive.google.com/file/d/0B_Hf1bEwvJEkcWFZRDhsbnVMTjA)
-2.  [level 11? with ~300,000 subgrids - Google Drive](https://drive.google.com/open?id=0B_Hf1bEwvJEkcU9iM3JFQ0x3Yk0)
+2.  [level 11? with ~300,000 subgrids - Google Drive](https://drive.google.com/file/d/0B_Hf1bEwvJEkcU9iM3JFQ0x3Yk0)
 
 Running Octotiger (one locality)
 --------------------------------
