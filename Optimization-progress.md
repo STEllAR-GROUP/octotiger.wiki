@@ -47,42 +47,41 @@ grid::compute_interactions 105.589s
 
 The following figures are a picture of Octotiger running on the KNL system (1 node) at UO.
 HPX was configured with:
-```
-    cmake \
-    -DCMAKE_CXX_COMPILER="icpc" \
-    -DCMAKE_C_COMPILER="icc" \
-    -DCMAKE_Fortran_COMPILER="ifort" \
-    -DCMAKE_LINKER="xild" \
-    -DCMAKE_CXX_FLAGS="-xMIC-AVX512 -march=native -fast" \
-    -DCMAKE_C_FLAGS="-xMIC-AVX512 -march=native -fast" \
-    -DCMAKE_Fortran_FLAGS="-xMIC-AVX512 -march=native -fast" \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DHPX_WITH_MAX_CPU_COUNT=272 \
-    -DBOOST_ROOT=/usr/local/packages/boost/1.61.0-knl \
-    -DCMAKE_INSTALL_PREFIX=${startdir}/install-knl \
-    -DHPX_WITH_APEX=TRUE \
-    -DAPEX_WITH_ACTIVEHARMONY=TRUE \
-    -DACTIVEHARMONY_ROOT=${HOME}/install/activeharmony/4.6.0-knl \
-    -DAPEX_WITH_OTF2=TRUE \
-    -DOTF2_ROOT=${HOME}/install/otf2/2.0-knl \
-    -DHPX_WITH_MALLOC=jemalloc \
-    -DJEMALLOC_ROOT=${HOME}/install/jemalloc-3.5.1 \
-    -DHWLOC_ROOT=${HOME}/install/hwloc-1.8 \
-    -DHPX_WITH_TOOLS=ON \
-    ${HOME}/src/hpx-lsu
+```bash
+cmake -DCMAKE_CXX_COMPILER="icpc"                                  \
+      -DCMAKE_C_COMPILER="icc"                                     \
+      -DCMAKE_Fortran_COMPILER="ifort"                             \
+      -DCMAKE_LINKER="xild"                                        \
+      -DCMAKE_CXX_FLAGS="-xMIC-AVX512 -march=native -fast"         \
+      -DCMAKE_C_FLAGS="-xMIC-AVX512 -march=native -fast"           \
+      -DCMAKE_Fortran_FLAGS="-xMIC-AVX512 -march=native -fast"     \
+      -DCMAKE_BUILD_TYPE=Release                                   \
+      -DHPX_WITH_MAX_CPU_COUNT=272                                 \
+      -DBOOST_ROOT=/usr/local/packages/boost/1.61.0-knl            \
+      -DCMAKE_INSTALL_PREFIX=${startdir}/install-knl               \
+      -DHPX_WITH_APEX=TRUE                                         \
+      -DAPEX_WITH_ACTIVEHARMONY=TRUE                               \
+      -DACTIVEHARMONY_ROOT=${HOME}/install/activeharmony/4.6.0-knl \
+      -DAPEX_WITH_OTF2=TRUE                                        \
+      -DOTF2_ROOT=${HOME}/install/otf2/2.0-knl                     \
+      -DHPX_WITH_MALLOC=jemalloc                                   \
+      -DJEMALLOC_ROOT=${HOME}/install/jemalloc-3.5.1               \
+      -DHWLOC_ROOT=${HOME}/install/hwloc-1.8                       \
+      -DHPX_WITH_TOOLS=ON                                          \
+      ${HOME}/src/hpx-lsu
 ```
 Octotiger was configured with:
-```
-    cmake -DCMAKE_PREFIX_PATH=$HOME/src/tmp/build-knl \
-        -DCMAKE_CXX_COMPILER="icpc" \
-        -DCMAKE_C_COMPILER="icc" \
-        -DCMAKE_AR="xiar" \
-        -DCMAKE_BUILD_TYPE=Release \
-        -DCMAKE_C_FLAGS="-xMIC-AVX512 -march=native -fast" \
-        -DCMAKE_Fortran_FLAGS="-xMIC-AVX512 -march=native -fast" \
-        -DCMAKE_CXX_FLAGS="-xMIC-AVX512 -march=native -fast" \
-        -DOCTOTIGER_WITH_SILO=OFF \
-        $HOME/src/octotiger
+```bash
+cmake -DCMAKE_PREFIX_PATH=$HOME/src/tmp/build-knl              \
+      -DCMAKE_CXX_COMPILER="icpc"                              \
+      -DCMAKE_C_COMPILER="icc"                                 \
+      -DCMAKE_AR="xiar"                                        \
+      -DCMAKE_BUILD_TYPE=Release                               \
+      -DCMAKE_C_FLAGS="-xMIC-AVX512 -march=native -fast"       \
+      -DCMAKE_Fortran_FLAGS="-xMIC-AVX512 -march=native -fast" \
+      -DCMAKE_CXX_FLAGS="-xMIC-AVX512 -march=native -fast"     \
+      -DOCTOTIGER_WITH_SILO=OFF                                \
+      $HOME/src/octotiger
 ```
 Octotiger was executed with:
 ```
@@ -106,7 +105,7 @@ Several questions/observations about this execution:
 The build process was streamlined and improved. I created a KNL toolchain file for HPX that provides the settings for building on "normal" socket-based KNLs.  
 
 The new toolchain file:
-```
+```cmake
 # Copyright (c) 2016 Kevin Huck
 #
 # Distributed under the Boost Software License, Version 1.0. (See accompanying
@@ -151,32 +150,29 @@ set(HPX_WITH_MAX_CPU_COUNT "512" CACHE STRING "")
 set(HPX_WITH_RDTSC ON CACHE BOOL "")
 ```
 The new HPX config:
-```
-    cmake \
-    -DCMAKE_TOOLCHAIN_FILE=$HOME/src/hpx-lsu/cmake/toolchains/KNL.cmake \
-    -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-    -DBOOST_ROOT=/usr/local/packages/boost/1.61.0-knl \
-    -DHPX_WITH_DATAPAR_VC=On -DVc_ROOT=$HOME/src/operation_gordon_bell/Vc-icc \
-    -DCMAKE_INSTALL_PREFIX=. \
-    -DHPX_WITH_MALLOC=tcmalloc \
-    -DTCMALLOC_ROOT=${startdir}/gperftools \
-    -DHWLOC_ROOT=${startdir}/hwloc \
-    -DHPX_WITH_APEX=TRUE \
-    -DHPX_WITH_APEX_NO_UPDATE=TRUE \
-    -DAPEX_WITH_ACTIVEHARMONY=TRUE \
-    -DACTIVEHARMONY_ROOT=${HOME}/install/activeharmony/4.6.0-knl \
-    -DAPEX_WITH_OTF2=TRUE \
-    -DOTF2_ROOT=${HOME}/install/otf2/2.0-knl \
-    ${HOME}/src/hpx-lsu
-
+```bash
+cmake -DCMAKE_TOOLCHAIN_FILE=$HOME/src/hpx-lsu/cmake/toolchains/KNL.cmake       \
+      -DCMAKE_BUILD_TYPE=RelWithDebInfo                                         \
+      -DBOOST_ROOT=/usr/local/packages/boost/1.61.0-knl                         \
+      -DHPX_WITH_DATAPAR_VC=On -DVc_ROOT=$HOME/src/operation_gordon_bell/Vc-icc \
+      -DCMAKE_INSTALL_PREFIX=.                                                  \
+      -DHPX_WITH_MALLOC=tcmalloc                                                \
+      -DTCMALLOC_ROOT=${startdir}/gperftools                                    \
+      -DHWLOC_ROOT=${startdir}/hwloc                                            \
+      -DHPX_WITH_APEX=TRUE                                                      \
+      -DHPX_WITH_APEX_NO_UPDATE=TRUE                                            \
+      -DAPEX_WITH_ACTIVEHARMONY=TRUE                                            \
+      -DACTIVEHARMONY_ROOT=${HOME}/install/activeharmony/4.6.0-knl              \
+      -DAPEX_WITH_OTF2=TRUE                                                     \
+      -DOTF2_ROOT=${HOME}/install/otf2/2.0-knl                                  \
+      ${HOME}/src/hpx-lsu
 ```
 Octotiger was configured with:
-```
-    cmake \
-        -DCMAKE_PREFIX_PATH=$HOME/src/operation_gordon_bell/build-knl \
-        -DCMAKE_BUILD_TYPE=Release \
-        -DOCTOTIGER_WITH_SILO=OFF \
-        $HOME/src/octotiger
+```bash
+cmake -DCMAKE_PREFIX_PATH=$HOME/src/operation_gordon_bell/build-knl \
+      -DCMAKE_BUILD_TYPE=Release                                    \
+      -DOCTOTIGER_WITH_SILO=OFF                                     \
+      $HOME/src/octotiger
 ```
 Octotiger was executed with (${threads} was set to 68, 136, 208, 272):
 ```
