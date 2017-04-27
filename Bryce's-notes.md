@@ -1,7 +1,7 @@
  Issues
  ------
 
-*__NOTE: These are now itemized in the [Issues](https://github.com/STEllAR-GROUP/octotiger/issues)!__*
+*__NOTE: These are [now itemized in the Issues](https://github.com/STEllAR-GROUP/octotiger/issues)!__*
 
 * [x] `MPI_WTime()` should be replaced with `std::chrono` and the MPI dependency should be removed.
 
