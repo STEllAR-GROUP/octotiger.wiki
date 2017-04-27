@@ -23,7 +23,7 @@ Instead of building octotiger with all dependencies, you can also use the built 
 Running Octotiger with REAL SCIENCE RESULTS
 -------------------------------------------
 
-(from an email by \[@dmarce1\](/dmarce1)):
+(from an email by [@dmarce1](/dmarce1)):
 
 > For test scaling runs, I have created three startup files of the same initial problem at three different maximum levels of refinement. (The problem setup is a q=0.20 double white dwarf system in near equilibrium)
 >
