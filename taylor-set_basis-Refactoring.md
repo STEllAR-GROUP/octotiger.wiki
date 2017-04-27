@@ -7,7 +7,7 @@ iterations with similar operations do not have a nice uniform ordering.
 
 For example:
 
-```
+```c++
 A[4] = A[4] + d1;
 A[7] = A[7] + d1;
 A[9] = A[9] + d1;
@@ -18,7 +18,7 @@ The stride between `A[4]` and `A[7]` is 3, but the stride between `A[7]` and
 
 Another example:
 
-```
+```c++
 A[11] = A[11] + X[1] * d2;
 A[12] = A[12] + X[2] * d2;
 A[13] = A[13] + X[0] * d2;
@@ -44,7 +44,7 @@ Loop #1
 
 Original Loop:
 
-```
+```c++
 for (integer a = 0; a != NDIM; ++a) {
     A(a) = X[a] * d1;
     for (integer b = a; b != NDIM; ++b) {
@@ -61,7 +61,7 @@ for (integer a = 0; a != NDIM; ++a) {
 
 Unrolled Loop:
 
-```
+```c++
 a = 0
     A(a) = X[a] * d1;
     b = 0
@@ -134,7 +134,7 @@ a = 2
 
 Restructuring (4D coordinates):
 
-```
+```c++
 A(0) = X[0] * d1;
 A(1) = X[1] * d1;
 A(2) = X[2] * d1;
@@ -176,7 +176,7 @@ A(2, 2, 2, 2) = 0.0;
 
 Restructuring (1D array indices):
 
-```
+```c++
 A[1] = X[0] * d1;
 A[2] = X[1] * d1;
 A[3] = X[2] * d1;
@@ -218,7 +218,7 @@ A[34] = 0.0;
 
 New Loop:
 
-```
+```c++
 for (integer i = taylor_sizes[0], a = 0; a != NDIM; ++a) {
     A[i] = X[a] * d1;
 }
@@ -247,7 +247,7 @@ Loop #2
 
 Original Loop:
 
-```
+```c++
 for (integer a = 0; a != NDIM; ++a) {
     A(a, a) += d1;
     A(a, a, a) += X[a] * d2;
@@ -270,7 +270,7 @@ for (integer a = 0; a != NDIM; ++a) {
 
 Unrolled Loop:
 
-```
+```c++
 a = 0
     A(a, a) = A(a, a) + d1;
     A(a, a, a) = A(a, a, a) + X[a] * d2;
@@ -363,7 +363,7 @@ a = 2
 
 Attempted Restructuring (4D coordinates):
 
-```
+```c++
 A(0, 0) = A(0, 0) + d1;
 A(1, 1) = A(1, 1) + d1;
 A(2, 2) = A(2, 2) + d1;
@@ -398,7 +398,7 @@ A(2, 2, 2, 2) = A(2, 2, 2, 2)                        + 6.0 * X[2]*X[2] * d3 + 3.
 
 Attempted Restructuring (1D array indices):
 
-```
+```c++
 A[4] = A[4] + d1;
 A[7] = A[7] + d1;
 A[9] = A[9] + d1;
@@ -429,4 +429,3 @@ A[32] = A[32] +       X[1]*X[1] * d3 + X[2]*X[2] * d3 +       d2;
 A[33] = A[33] + 3.0 * X[1]*X[2] * d3;
 A[34] = A[34] + 6.0 * X[2]*X[2] * d3                  + 3.0 * d2;
 ```
-
