@@ -96,7 +96,7 @@ If the error message says something with insufficient resources, similar to this
 
 Then add the flag `-Ihpx.stacks.use_guard_pages=0`.
 
-On some machines this seems to lead to some performance degradation. See whether the function "pageblock\_pfn\_to\_page" shows up in a profiler.
+On some machines this seems to lead to some performance degradation. See whether the function `pageblock_pfn_to_page` shows up in a profiler.
 
 ### Stack overflow
 
