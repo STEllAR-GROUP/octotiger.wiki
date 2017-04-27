@@ -8,4 +8,12 @@ A list of available documents:
 * [[Bryce's notes]]
 * [[Patrick's notes with respect to numerics]]
 * [[UML diagrams]]
-
+* [[APEX helpful hints]]
+* [[Building with Vc on KNL]]
+* [[Description of the Compute Interaction Function and Preliminary Performance Model]]
+* [[Flop Counts]]
+* [[NUMA parameter exploration on KNL (Cori@NERSC)]]
+* [[Patrick's notes with respect to numerics]]
+* [[Static Build on Cori Phase II]]
+* [[Things to optimize]]
+* [[Using VTune on NERSC Systems]]
