@@ -1,3 +1,13 @@
+Build-scripts for Ubuntu for the Very Impatient
+========================
+
+To build OctoTiger with all dependencies on a recent Ubuntu machine.
+-    Create a folder where you want to build OctoTiger with all dependencies
+-    Uncompress the scripts from [this archive](https://github.com/STEllAR-GROUP/octotiger/blob/master/tools/build_scripts_ubuntu_with_dependencies.tar.gz) to the build folder
+-    Change the paths in `build_octotiger_with_dependencies.sh` so that they match your build folder
+-    Execute `build_octotiger_with_dependencies.sh`
+Now missing packages are installed, all git repositories are cloned and Boost, Vc, HPX and OctoTiger are compiled.
+
 Building HPX on a Desktop/Notebook Machine
 ==========================================
 
