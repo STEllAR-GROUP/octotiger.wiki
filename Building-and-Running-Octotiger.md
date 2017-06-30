@@ -1,3 +1,5 @@
+Warning: If you're using jemalloc, there currently is a bug in master and version 5.0. Use 4.5 instead!
+
 Build-scripts for Ubuntu for the Very Impatient
 ========================
 
