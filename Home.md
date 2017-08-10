@@ -13,7 +13,6 @@ A list of available documents:
 * [[Description of the Compute Interaction Function and Preliminary Performance Model]]
 * [[Flop Counts]]
 * [[NUMA parameter exploration on KNL (Cori@NERSC)]]
-* [[Patrick's notes with respect to numerics]]
 * [[Static Build on Cori Phase II]]
 * [[Things to optimize]]
 * [[Using VTune on NERSC Systems]]
