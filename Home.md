@@ -1,5 +1,6 @@
 A list of available documents:
 
+* [[Octo Tiger GPU TODO Items]]
 * [[Building and Running Octotiger]]
 * [[Optimization progress]]
 * [[Node Level Scaling on KNL (on Cori)]]
