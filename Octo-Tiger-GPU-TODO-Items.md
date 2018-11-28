@@ -43,7 +43,7 @@ The switch from a Array-of-Struct data-structure to a Struct-of-Array structure 
 
 - [x] Create data-structure conversion method for Monopole-Multipole (P2M) interactions that only loads relevant data
 
-- [x] Create CPU Monopole Multipole (P2M) interaction kernel that uses the stencil
+- [x] Create CPU Monopole-Multipole (P2M) interaction kernel that uses the stencil
 
 - [x] Integrate SoA P2M conversion method and kernel
 
@@ -75,7 +75,7 @@ The switch from a Array-of-Struct data-structure to a Struct-of-Array structure 
 
 - [x] Count FLOPs done by each SoA kernel
 
-- [x] Estimante memory requirement of each SoA kernel (too big for L2?)
+- [x] Estimate memory requirement of each SoA kernel (too big for L2?)
 
 - [x] Gather runtime results on KNL and Xeon silver for Oxford paper
 
@@ -88,7 +88,7 @@ The switch from a Array-of-Struct data-structure to a Struct-of-Array structure 
 ## Porting the new FMM SoA stencil kernels from CPU to GPU (Gregor)
 The new SoA kernels can now be ported to the GPU using cuda. 
 
-- One kernel does not provide enough work to keep the complete GPU busy, does we want to launch multiple kernels simutanously using Cuda streams. 
+- One kernel does not provide enough work to keep the complete GPU busy, does we want to launch multiple kernels simultaneously using Cuda streams. 
 - Synchronization of the results should be done with HPX futures, which enables us to do other work with the current HPX workerthread instead of just waiting of the results of a Cuda kernel. 
 - We want to fully use both GPUs, as well as the CPU at the same time. Kernels should be launched on the GPU, unless all Cuda streams of the device are already busy, in this case we launch it on the CPU. For this we need a CPU/GPU scheduler for each HPX workerthread, that manages its Cuda streams and decides where to launch the kernel.
 - All calls to the Cuda interface should be asynchronous (or avoided during the FMM part) in order to keep the CPU free to work on other kernels
@@ -198,7 +198,7 @@ Not yet done since this is the least important of the FMM kernels (~2-3% of the 
 - [ ] Reduce workitems of the Multipole kernel and increase the number of blocks instead
 
 ### Analysis and general ToDo items  (Gregor)
-- [x] Analyze runtime behaviour for a varying number of streams
+- [x] Analyse runtime behaviour for a varying number of streams
 
 - [x] Do a distributed run on Piz Daint und test implementation on runtime behaviour with multiple compute/nodes GPUs
 
@@ -210,7 +210,7 @@ According to the profiling, this is the second most expensive part of octotiger 
 
 - [ ]  Move iii loop from inner loop to other loop (we will parallelize over this loop)
     
--  [ ] Move if statements from inner loop to other loop whereever possible
+-  [ ] Move if statements from inner loop to other loop wherever possible
    
 -  [ ]  Copy the required arrays to the gpu asynchronously (use existing scheduler/helper class)
     
@@ -233,7 +233,7 @@ Less expensive than the reconstruct method, still needs about 2% of the runtime 
 
 ## Analysis - Identify more methods that should (or need) to be ported to the GPU
 
-### Compute radition method:
+### Compute radiation method:
 - [ ]   Identify share of the total runtime
     
 - [ ]  Identify submethod that takes the most time
@@ -241,3 +241,4 @@ Less expensive than the reconstruct method, still needs about 2% of the runtime 
 -  Parallelization should probably happen over the R_N3 loop (if method has a significant enough share of the total runtime)
 
 ## Optimization for Summit nodes
+- [ ]  This is a critical part as we don't have access to Summit so far. We could need support of @brycelelbach especially here.
