@@ -1,6 +1,7 @@
 A list of available documents:
 
 * [[Octo Tiger GPU TODO Items]]
+* [Google Docs for Operation Bell](https://docs.google.com/document/d/11K5c8D1wNDTzGIs566lDgetBkvHyOqqSU1lcVGvvQdk)
 * [[Building and Running Octotiger]]
 * [[Optimization progress]]
 * [[Node Level Scaling on KNL (on Cori)]]
