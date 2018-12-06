@@ -233,8 +233,8 @@ Less expensive than the reconstruct method, still needs about 2% of the runtime 
 
 ## Analysis - Identify more methods that should (or need) to be ported to the GPU
 
-### Compute radiation method:
-- [ ]   Identify share of the total runtime
+### Compute radiation method (Parsa)
+- [ ]  Identify share of the total runtime 
     
 - [ ]  Identify submethod that takes the most time
     
