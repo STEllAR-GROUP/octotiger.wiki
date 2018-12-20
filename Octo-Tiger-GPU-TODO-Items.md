@@ -171,7 +171,7 @@ The new SoA kernels can now be ported to the GPU using cuda.
 ### Port Monopole-Multipole SoA kernel to GPU  (Gregor)
 Not yet done since this is the least important of the FMM kernels (~2-3% of the runtime). However, should be simple to do after the other kernels are completed.
 
-- [ ] Create templated version of the P2P SoA kernel, again for both double and Vc types
+- [ ] Create templated version of the P2M SoA kernel, again for both double and Vc types
 
 - [ ] Create CPU/GPU Interface 
 
@@ -193,7 +193,11 @@ Not yet done since this is the least important of the FMM kernels (~2-3% of the 
 
 - [ ] Add blocking to Multipole kernel to utilize shared memory and reduce global memory accesses
 
-- [ ] Reduce workitems of the P2P kernel and increase the number of blocks instead
+- [x] Reduce workitems of the P2P kernel and increase the number of blocks instead
+
+- [x] Restructure memory access pattern in P2P kernel to use multiple loops with masks instead of the stencil
+
+- [x] Restructure memory access pattern in Multipole kernel to use multiple loops with masks instead of the stencil
 
 - [ ] Reduce workitems of the Multipole kernel and increase the number of blocks instead
 
