@@ -313,18 +313,18 @@ diff a/SiloWindows/MSVC2012/Silo.vcxproj b/SiloWindows/MSVC2012/Silo.vcxproj
 8. Change the solution configuration from "Win32" to "x64"
 
 9. Disable the following warnings for `Silo.vcxproj`(Project Properties->C/C++->Advanced->Disable Specific Warnings): 4018;4047;4090;4113;4146;4244;4267;4311;4477
-* warning C4018: '>': signed/unsigned mismatch
-* warning C4047: 'initializing': 'XXXX' differs in levels of indirection from 'XXXX'
-* warning C4090: 'function': different 'const' qualifiers
-* warning C4113: 'XXXX' differs in parameter lists from 'XXXX'
-* warning C4146: unary minus operator applied to unsigned type, result still unsigned
-* warning C4244: '=': conversion from 'double' to 'float', possible loss of data
-* warning C4267: 'function': conversion from 'size_t' to 'unsigned int', possible loss of data
-* warning C4311: 'type cast': pointer truncation from 'DBfile *' to 'unsigned long'
-* warning C4477: 'sprintf' : format string '%d' requires an argument of type 'int', but variadic argument 2 has type 'hid_t'
-	note: consider using '%lld' in the format string
-	note: consider using '%Id' in the format string
-	note: consider using '%I64d' in the format string
+* `warning C4018: '>': signed/unsigned mismatch`
+* `warning C4047: 'initializing': 'XXXX' differs in levels of indirection from 'XXXX'`
+* `warning C4090: 'function': different 'const' qualifiers`
+* `warning C4113: 'XXXX' differs in parameter lists from 'XXXX'`
+* `warning C4146: unary minus operator applied to unsigned type, result still unsigned`
+* `warning C4244: '=': conversion from 'double' to 'float', possible loss of data`
+* `warning C4267: 'function': conversion from 'size_t' to 'unsigned int', possible loss of data`
+* `warning C4311: 'type cast': pointer truncation from 'DBfile *' to 'unsigned long'`
+* `warning C4477: 'sprintf' : format string '%d' requires an argument of type 'int', but variadic argument 2 has type 'hid_t'`
+    * `note: consider using '%lld' in the format string`
+    * `note: consider using '%Id' in the format string`
+    * `note: consider using '%I64d' in the format string`
 
 ```diff
 diff a/SiloWindows/MSVC2012/Silo.vcxproj b/SiloWindows/MSVC2012/Silo.vcxproj
