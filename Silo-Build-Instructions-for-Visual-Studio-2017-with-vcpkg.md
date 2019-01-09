@@ -407,3 +407,19 @@ diff a/src/fpzip/pcmap.h b/src/fpzip/pcmap.h
 ```
 
 14. Build `Silo.vcxproj`
+
+***
+
+Patch files:
+* [`props.patch`](https://github.com/STEllAR-GROUP/octotiger/files/2742723/props.txt)
+* [`upgrade.patch`](https://github.com/STEllAR-GROUP/octotiger/files/2742725/upgrade.txt)
+* [`warnings.patch`](https://github.com/STEllAR-GROUP/octotiger/files/2742726/warnings.txt)
+* [`macro.patch`](https://github.com/STEllAR-GROUP/octotiger/files/2742727/macro.txt)
+* [`sprintf.patch`](https://github.com/STEllAR-GROUP/octotiger/files/2742728/sprintf.txt)
+* [`h5fd_terminate.patch`](https://github.com/STEllAR-GROUP/octotiger/files/2742729/h5fd_terminate.txt)
+* [`pcmap_domain.patch`](https://github.com/STEllAR-GROUP/octotiger/files/2742730/pcmap_domain.txt)
+
+> Patch files can be applied using `patch` or any other tool of choice
+> ```bash
+> patch.exe --directory=silo-4.10.2 --strip=1 --batch -i <file>
+> ```
