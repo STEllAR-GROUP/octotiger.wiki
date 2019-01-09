@@ -340,7 +340,7 @@ diff a/SiloWindows/MSVC2012/Silo.vcxproj b/SiloWindows/MSVC2012/Silo.vcxproj
        <GenerateDebugInformation>false</GenerateDebugInformation>
 ```
 
-10. Add the following MACRO to `Silo.vcxproj` (Project Properties->C/C++->Preprocessor->Preprocessor Definitions): H5_BUILT_AS_DYNAMIC_LIB
+10. Add the following macro to `Silo.vcxproj` (Project Properties->C/C++->Preprocessor->Preprocessor Definitions): H5_BUILT_AS_DYNAMIC_LIB
 ```diff
 diff a/SiloWindows/MSVC2012/Silo.vcxproj b/SiloWindows/MSVC2012/Silo.vcxproj
 --- a/SiloWindows/MSVC2012/Silo.vcxproj	2019-01-09 14:18:41.329373500 -0600
