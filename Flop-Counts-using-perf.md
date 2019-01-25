@@ -1,14 +1,14 @@
 
 
-### get available events on ppc or x86
+### List Available Events on PowerPC or x86
 
 ```bash
-git clone git://perfmon2.git.sourceforge.net/gitroot/perfmon2/libpfm4 
+git clone git://perfmon2.git.sourceforge.net/gitroot/perfmon2/libpfm4
 cd lilibpfm4
 make
 ./examples/showevtinfo 
 ```
-Take any of the exevent you want to track from the output for example the Double precision vector intructions
+Take any event you want to track from the output. For example the Double precision vector instructions:
 
 ```bash
 #-----------------------------
@@ -20,13 +20,13 @@ Flags    : None
 Desc     : Double Precision vector instruction issued on Pipe0
 Code     : 0xb080
 ```
-extract the event id `0xb080` and pass it to perf
+Extract the event id `0xb080` and pass it to `perf`
 
 ```bash
 perf stat -e rb080 -e rb084 -e ra0a6 -e ra082 -e ra09a -e ra09e -e ra0a2  $1/octotiger --config_file=sphere.ini 
 ```
 
-This will result into 
+This will result:
 
 ```bash
 Performance counter stats for '../../build/octotiger --config_file=sphere.ini':
