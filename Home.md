@@ -14,6 +14,7 @@ A list of available documents:
 * [[Building with Vc on KNL]]
 * [[Description of the Compute Interaction Function and Preliminary Performance Model]]
 * [[Flop Counts]]
+* [[Flop Counts using perf]]
 * [[NUMA parameter exploration on KNL (Cori@NERSC)]]
 * [[Static Build on Cori Phase II]]
 * [[Things to optimize]]
