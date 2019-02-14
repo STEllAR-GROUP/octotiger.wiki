@@ -1,3 +1,17 @@
+# Target
+
+## SC Papers
+
+* March 1, 2019 – Submissions open
+* April 2, 2019 – Abstracts submissions deadline
+* April 10, 2019 – Full paper deadline (No extensions)
+* May 11, 2019 – Reviews sent
+* May 25, 2019 – Resubmissions deadline
+* June 15, 2019 – Notifications sent
+* July 12, 2019 – Major revision deadline
+* August 9, 2019 – Major revision notifications sent
+* August 28, 2019 – Final paper deadline
+
 # GPU-related workitems
 
   
