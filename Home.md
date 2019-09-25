@@ -1,3 +1,6 @@
+Currently important document:
+* [[EuroHack 2019]]
+
 A list of available documents:
 
 * [[Operation Bell 2020]]
