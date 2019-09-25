@@ -24,6 +24,11 @@
 
 ### # ToDo List for the Eurohack
 
-### # Useful commands
-
 ### # Data & Runtimes
+
+### # Useful commands / Run parameters / Scenario files
+
+### # Useful link
+- [EuroHack GitHub page](https://github.com/vkarak/EuroHack19/wiki)
+- [EuroHack Schedule](https://github.com/vkarak/Eurohack19/wiki/Program)
+
