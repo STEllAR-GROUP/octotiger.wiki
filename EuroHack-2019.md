@@ -28,7 +28,9 @@
 
 ### # Useful commands / Run parameters / Scenario files
 
-### # Useful link
+### # Useful links
+- [Repository with the build scripts](https://github.com/diehlpk/PowerTiger)
+
 - [EuroHack Homepage](https://www.cscs.ch/events/upcoming-events/event-detail/eurohack19-gpu-programming-hackathon/)
 - [EuroHack GitHub page](https://github.com/vkarak/EuroHack19/wiki)
 - [EuroHack Schedule](https://github.com/vkarak/Eurohack19/wiki/Program)
