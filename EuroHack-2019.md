@@ -52,7 +52,7 @@ Requires an init file which can be obtained with:
 #### # Building on generic Linux machines
 Building the simple variant of the toolchain:
 
-`https://github.com/diehlpk/PowerTiger buildscripts && 
+`git clone https://github.com/diehlpk/PowerTiger buildscripts && 
 cd buildscripts && 
 ./build-all.sh RelWithDebInfo without-cuda without-mpi`
 
