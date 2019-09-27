@@ -62,7 +62,8 @@ Afterwards, Octo-Tiger can be built separately with:
 
 Adapt the parameters to fit the required build (MPI, CUDA).
 #### # Building on Daint
-This page o  @biddisco's github wiki page [Octotiger on Daint](https://github.com/biddisco/biddisco.github.io/wiki/Octotiger-on-Daint) contains full build settings for the latest installation of HPX/Octotiger on daint.
+This page on biddisco's github wiki [Octotiger on Daint](https://github.com/biddisco/biddisco.github.io/wiki/Octotiger-on-Daint) contains full build settings for the latest installation of HPX/Octotiger on daint and is maintained regularly (the contents have been migrated from a previous daint settings page).
+
 All the dependencies are installed in the $INSTALL_ROOT location and the CMake settings should be correct to allow you to simply copy the environment details and then run the Octotiger CMake build command and make.
 
 ### # Useful links
