@@ -1,4 +1,4 @@
-A new testing unit has been implemented during the Eurohack2019.
+A new testing unit has been implemented during EuroHack 2019.
 Its purpose is to give the developer a real time testing to its GPU kernels.
 
 How to use the testing unit?
@@ -21,7 +21,7 @@ then the comparison failed, a message specifies where this difference occurred i
 When no differences found between the new and old values (the criterion was false for every item in the array)
 the comparison succeeded. The comparison returns 1 and a proper message is printed. 
 
-
+-----
 **Note 1:** You can change the variable printEachTimeStep (in src/unitiger/main.cpp) to **false** to turn off the testing for every time step. The test at the end of the simulation will still remain.
 
 **Note 2:** The output files have the format of "Test-Problem-Name_(U/Q/F)_test_step-number.data" . If you change the dimensionality or the number of cells for the problem you run, the comparison may fail. You should create new output files for the new dimensionality or new number of cells beforehand.
