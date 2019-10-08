@@ -1,11 +1,11 @@
 Currently important document:
 * [[EuroHack 2019]]
+* [[Testing Unit for Unitiger]]
 
 A list of available documents:
 
 * [[Operation Bell 2020]]
 * [[Octo Tiger GPU TODO Items]]
-* [[Testing Unit for Unitiger]]
 * [Google Docs for Operation Bell](https://docs.google.com/document/d/11K5c8D1wNDTzGIs566lDgetBkvHyOqqSU1lcVGvvQdk)
 * [[Building and Running Octotiger]]
 * [[Optimization progress]]
