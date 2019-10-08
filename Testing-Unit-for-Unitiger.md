@@ -24,6 +24,6 @@ the comparison succeeded. The comparison returns 1 and a proper message is print
 -----
 **Note 1:** You can change the variable printEachTimeStep (in src/unitiger/main.cpp) to **false** to turn off the testing for every time step. The test at the end of the simulation will still remain.
 
-**Note 2:** The output files have the format of "Test-Problem-Name_(U/Q/F)_test_step-number.data" . If you change the dimensionality or the number of cells for the problem you run, the comparison may fail. You should create new output files for the new dimensionality or new number of cells beforehand.
+**Note 2:** The output files have the format of "Test-Problem-Name_(U/Q/F)_test_step-number.data". If you change the dimensionality or the number of cells for the problem you run, the comparison may fail. You should create new output files for the new dimensionality or new number of cells beforehand.
 
 **Note 3:** I made output files for general problems that can be used. This might save you time. The output files are for: 2D-KH with 50X50 cells, 2D-CONTACT with 64X64 cells, 3D-SOD with 8X8X8 cells, and 2D-BLAST with 50X50 cells. Let me know if you need them (I still need to think of a good way of how to share these files).
