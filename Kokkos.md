@@ -1,12 +1,13 @@
 ### Part 1 Prepare Octo-Tiger for Kokkos:
   - [x] Adapt toolchain (use spack)
-  - [x] Adapt Octotiger to compile with Kokkos (split main file, host-only blacklist)
+  - [x] Adapt Octotiger to compile with Kokkos (split main file, host-only blacklist, patch nvcc_wrapper, ...)
   - [x] Remodel GPU kernel buffer management (create memory pools for arbitrary host/gpu/kokkos data - avoid device malloc)
   - [x] Remodel GPU execution management (go from thread_local cuda_streams to executor pools - avoid stream creations)
   - [x] Adapt CPU/GPU launch inteface for the pools
   - [x] Remove Vc from headers
   - [ ] Make Kokkos work with HPX ACTIONS?
 ### Part 2 Port Gravity Module to Kokkos
+  - [x] Remove old CUDA management
   - [x] Remove all thread_local workarounds in the gravity module
   - [x] Adapt current CUDA implementation to work with the memory and executor pools (keeps those working with the rest)
   - [x] Create Kokkos Kernel for the Monopole Interactions
