@@ -15,8 +15,8 @@
   - [ ] Evaluate Kokkos vs Cuda performance (Concern: Needless fencing in Kokkos) (~1 day)
   - [ ] Bonus: Test on AMD
 - Part 3 Port Reconstruct method ( ~ 1 month?)
-  - [ ] Refactor reconstruct to more easily use the available parallelism (~2 weeks given my experience trying to port the last reconstruct)
+  - [ ] Refactor reconstruct to more easily use the available parallelism (at least 2 weeks given my experience trying to port the last reconstruct, better to plan for extra time)
   - [ ] Create Basic reconstruct Kokkos kernel
   - [ ] Interface reconstruct kernel with the existing Kokkos Infracstructure (see part 2)
   - [ ] Evaluate need for optimizations (too little work for device? -> add explicit work aggregation)
-- Part 4 Port flux method ( ~ 1 month? Less if the reconstruct went well and I can rely on the same patterns)
+- Part 4 Port flux method ( ~ 3-4 weeks? Less if the reconstruct went well and I can rely on the same patterns!)
