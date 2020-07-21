@@ -10,10 +10,12 @@
   - [x] Remove all thread_local workarounds in the gravity module
   - [x] Adapt current CUDA implementation to work with the memory and executor pools (keeps those working with the rest)
   - [x] Create Kokkos Kernel for the Monopole Interactions
-  - [ ] Adapt Mikaels Kokkos executors and create unified interface for launching Kokkos Kernels on the CPU and GPU (~ 1 week including cleanup)
+  - [ ] Adapt Mikaels Kokkos executors and create unified interface for launching Kokkos Kernels on the CPU and GPU (~ 1 week including 
+cleanup)
   - [ ] Create Kokkos Kernel for the Multipole Interactions (~ 1-2 weeks)
   - [ ] Evaluate Kokkos vs Cuda performance (Concern: Needless fencing in Kokkos) (~1 day)
   - [ ] Bonus: Test on AMD
+  - [ ] Merge back into master (note: Pool dependency build systems needs cleaning up first)
 ### Part 3 Port Reconstruct method ( ~ 1 month?)
   - [ ] Refactor reconstruct to more easily use the available parallelism (at least 2 weeks given my experience trying to port the last reconstruct, better to plan for extra time)
   - [ ] Create Basic reconstruct Kokkos kernel
