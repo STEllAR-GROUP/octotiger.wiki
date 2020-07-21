@@ -7,9 +7,9 @@
   - [x] Remove Vc from headers
   - [ ] Make Kokkos work with HPX ACTIONS?
 ### Part 2 Port Gravity Module to Kokkos
-  - [x] Remove old CUDA management
   - [x] Remove all thread_local workarounds in the gravity module
   - [x] Adapt current CUDA implementation to work with the memory and executor pools (keeps those working with the rest)
+  - [x] Remove old CUDA management
   - [x] Create Kokkos Kernel for the Monopole Interactions
   - [ ] Adapt Mikaels Kokkos executors and create unified interface for launching Kokkos Kernels on the CPU and GPU (~ 1 week including 
 cleanup)
