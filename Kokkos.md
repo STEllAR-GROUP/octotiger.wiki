@@ -14,7 +14,7 @@
 cleanup)
   - [x] Create Kokkos Kernel for the Multipole Interactions (~ 1-2 weeks)
   - [ ] Evaluate Kokkos vs Cuda performance (Concern: Needless fencing in Kokkos) - In Progress
-  - [ ] Bonus: Test on AMD - In Progres
+  - [ ] Bonus: Test on AMD - In Progress
   - [x] Merge master into kokkos branch
 ### Part 3 Port Reconstruct method ( ~ 1 month?)
   - [ ] Refactor reconstruct to more easily use the available parallelism (at least 2 weeks given my experience trying to port the last reconstruct, better to plan for extra time)
