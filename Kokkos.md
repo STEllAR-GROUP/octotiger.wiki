@@ -5,18 +5,17 @@
   - [x] Remodel GPU execution management (go from thread_local cuda_streams to executor pools - avoid stream creations)
   - [x] Adapt CPU/GPU launch inteface for the pools
   - [x] Remove Vc from headers
-  - [ ] Make Kokkos work with HPX ACTIONS?
 ### Part 2 Port Gravity Module to Kokkos
   - [x] Remove all thread_local workarounds in the gravity module
   - [x] Adapt current CUDA implementation to work with the memory and executor pools (keeps those working with the rest)
   - [x] Remove old CUDA management
   - [x] Create Kokkos Kernel for the Monopole Interactions
-  - [ ] Adapt Mikaels Kokkos executors and create unified interface for launching Kokkos Kernels on the CPU and GPU (~ 1 week including 
+  - [x] Adapt Mikaels Kokkos executors and create unified interface for launching Kokkos Kernels on the CPU and GPU (~ 1 week including 
 cleanup)
-  - [ ] Create Kokkos Kernel for the Multipole Interactions (~ 1-2 weeks)
-  - [ ] Evaluate Kokkos vs Cuda performance (Concern: Needless fencing in Kokkos) (~1 day)
-  - [ ] Bonus: Test on AMD
-  - [ ] Merge back into master (note: Pool dependency needs cleaning up first, provide fallback in case it should work without the Pools) (~1-2 days)
+  - [x] Create Kokkos Kernel for the Multipole Interactions (~ 1-2 weeks)
+  - [ ] Evaluate Kokkos vs Cuda performance (Concern: Needless fencing in Kokkos) - In Progress
+  - [ ] Bonus: Test on AMD - In Progres
+  - [x] Merge master into kokkos branch
 ### Part 3 Port Reconstruct method ( ~ 1 month?)
   - [ ] Refactor reconstruct to more easily use the available parallelism (at least 2 weeks given my experience trying to port the last reconstruct, better to plan for extra time)
   - [ ] Create Basic reconstruct Kokkos kernel
