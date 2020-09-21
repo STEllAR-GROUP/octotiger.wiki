@@ -16,14 +16,15 @@ cleanup)
   - [ ] Evaluate Kokkos vs Cuda performance (Concern: Needless fencing in Kokkos) - In Progress
   - [ ] Bonus: Test on AMD - In Progress
   - [x] Merge master into kokkos branch
-### Part 3 Port Reconstruct method ( ~ 1 month?)
-  - [ ] Refactor reconstruct to more easily use the available parallelism (at least 2 weeks given my experience trying to port the last reconstruct, better to plan for extra time)
-  - [ ] Create Basic reconstruct Kokkos kernel
-  - [ ] Interface reconstruct kernel with the existing Kokkos Infracstructure (see part 2)
-  - [ ] Evaluate need for optimizations (too little work for device? -> add explicit work aggregation)
-### Part 4 Port flux method 
+### Part 3 Port flux method 
   - [x] Refactor flux scalar single core
   - [x] Refactor flux to use explicit SIMD
   - [x] Make datastructure more GPU-friendly
   - [x] Create first GPU (CUDA?) kernel
   - [x] Integrate GPU kernel into existing launch infrastructure
+### Part 4 Port Reconstruct method ( ~ 1 month?)
+  - [ ] Switch datastructure over to the flux-way of doing things
+  - [ ] Refactor reconstruct to more easily use the available parallelism (at least 2 weeks given my experience trying to port the last reconstruct, better to plan for extra time)
+  - [ ] Create Basic reconstruct GPU kernel
+  - [ ] Interface reconstruct kernel with the existing GPU Infracstructure (see part 2)
+  - [ ] Evaluate need for optimizations
