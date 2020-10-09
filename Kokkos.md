@@ -22,7 +22,7 @@ cleanup)
   - [x] Make datastructure more GPU-friendly
   - [x] Create first GPU (CUDA?) kernel
   - [x] Integrate GPU kernel into existing launch infrastructure
-### Part 4 Port Reconstruct method ( ~ 1 month?)
+### Part 4 Port Reconstruct method
   - [x] Switch datastructure over to the flux-way of doing things
   - [x] Refactor reconstruct to more easily use the available parallelism (at least 2 weeks given my experience trying to port the last reconstruct, better to plan for extra time)
   - [x] Create Basic reconstruct GPU kernel
