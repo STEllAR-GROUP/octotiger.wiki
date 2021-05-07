@@ -1,19 +1,19 @@
 ### # Pre-Eurohack State
-- After the recent changes/improvements to physics the runtime on Octo-Tiger is dominiated by the reconstruct+hydro part. While these methods were also important before, they are critical now and should thus be our focus!
+- After the recent changes/improvements to physics, the runtime on Octo-Tiger is dominated by the reconstruct+hydro part. While these methods were also important before, they are critical now and should thus be our focus!
 ### # Goals/Ideas for the Eurohack
 - Create kernels for Reconstruct + Hydro (Kokkos?) _**(Gregor, Dominic)**_
    - Refactor reconstruct
-   - Create reconstruct template kernel (to be instanced with either Vc or double for the GPU)
+   - Create a reconstruct template kernel (to be instanced with either Vc or double for the GPU)
    - Refactor flux
    - Create flux template kernel (to be instanced with either Vc or double for the GPU)
 - Port new hydro kernels to the GPU _**(Gregor, Theresa)**_
    - Create infrastructure for the data movement between CPU/GPU (integrate with the current CUDA scheduler
-   - Port simple version of those kernels to the GPU
+   - Port a simple version of those kernels to the GPU
    - Take a look at possible optimizations
-   - Take a look whether we should use unified memory instead of our current asynchronous data copies
+   - Take a look at whether we should use unified memory instead of our current asynchronous data copies
 - Improve and expand the tests _**(Sagiv)**_
    - Create tests that compare the results of the HPC kernels with the current kernels during the execution
-       - Create dummy HPC kernels for the parts where we do not have a HPC implementation yet
+       - Create dummy HPC kernels for the parts where we do not have an HPC implementation yet
        - Tests for gravity solver
        - Tests for hydro kernels
        - Tests for radiation kernels
@@ -25,7 +25,7 @@
    - Improve I/O (Silo or Adios?)
    - Improve compile times (Check whether we can move stuff from the unit tiger header files to cpp files) 
 - Other points to discuss
-   - Multi GPU Support (We already have it in Octo-Tiger but the interface isn't the best)?
+   - Multi GPU Support (We already have it in Octo-Tiger, but the interface isn't the best)?
    - In-Situ visualization?
    - cuda::futures?
 ### # ToDo List for the Eurohack
@@ -33,10 +33,10 @@
 - [ ] Optimize Pre-Recon / Post-Recon
 #### Port new hydro kernels to the GPU
 #### Improve and expand the tests
-- [ ] Create test that compares the Multipole Multipole kernel results of the old kernels, HPC CPU kernels and the GPU kernels (ask Gregor for details)
+- [ ] Create a test that compares the Multipole Multipole kernel results of the old kernels, HPC CPU kernels, and the GPU kernels (ask Gregor for details)
 #### Checkout possibility of the integration of Kokkos kernels
 #### Other, general improvements to Octo-Tiger
-- [ ] Evaluate State of the distributed I/O
+- [ ] Evaluate the state of the distributed I/O
 - [ ] Evaluate whether we should remove NDIM INX template from unittiger and replace them with macros to improve compiletimes
 ### # Useful commands / Run parameters / Scenario files
 
@@ -56,15 +56,15 @@ Building the simple variant of the toolchain:
 cd buildscripts && 
 ./build-all.sh RelWithDebInfo without-cuda without-mpi`
 
-Afterwards, Octo-Tiger can be built separately with:
+Afterward, Octo-Tiger can be built separately with:
 
 `./build-all.sh RelWithDebInfo without-cuda without-mpi octotiger` 
 
 Adapt the parameters to fit the required build (MPI, CUDA).
 #### # Building on Daint
-This page on biddisco's github wiki [Octotiger on Daint](https://github.com/biddisco/biddisco.github.io/wiki/Octotiger-on-Daint) contains full build settings for the latest installation of HPX/Octotiger on daint and is maintained regularly (the contents have been migrated from a previous daint settings page).
+This page on @biddisco's Github wiki [Octotiger on Daint](https://github.com/biddisco/biddisco.github.io/wiki/Octotiger-on-Daint) contains full build settings for the latest installation of HPX/Octotiger on daint and is maintained regularly (the contents have been migrated from a previous daint settings page).
 
-All the dependencies are installed in the $INSTALL_ROOT location and the CMake settings should be correct to allow you to simply copy the environment details and then run the Octotiger CMake build command and make.
+All the dependencies are installed in the $INSTALL_ROOT location, and the CMake settings should be correct to allow you to copy the environment details and then run the Octotiger CMake build command and make.
 
 ### # Useful links
 - [Repository with the build scripts](https://github.com/diehlpk/PowerTiger)
